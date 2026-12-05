@@ -1,0 +1,9 @@
+condition,protocol,n_labels_per_model,mae_c,mae_ci_lo,mae_ci_hi,dmae_vs_tmonly_c,dmae_ci_lo,dmae_ci_hi,verdict,interval_kind
+Tm-only (Fig. 2 protocol),fig2,,7.274,6.744,7.805,,,,,two-way bootstrap (8 subsets × 396 proteins)
+Folding dG of small domains (MegaScale),fig2,20,7.344,6.811,7.869,0.070,-0.090,0.233,ns,two-way bootstrap (8 subsets × 396 proteins)
+Folding dG of small domains (MegaScale),fig2,80,7.294,6.774,7.814,0.020,-0.076,0.116,ns,two-way bootstrap (8 subsets × 396 proteins)
+Folding dG of small domains (MegaScale),fig2,160,7.304,6.775,7.830,0.030,-0.068,0.132,ns,two-way bootstrap (8 subsets × 396 proteins)
+Folding dG of small domains (MegaScale),fig2,320,7.231,6.713,7.769,-0.043,-0.153,0.070,ns,two-way bootstrap (8 subsets × 396 proteins)
+Folding dG of small domains (MegaScale),fig2,640,7.176,6.658,7.703,-0.099,-0.213,0.016,ns,two-way bootstrap (8 subsets × 396 proteins)
+Folding dG of small domains (MegaScale),fig2,2000,7.159,6.665,7.679,-0.116,-0.287,0.050,ns,two-way bootstrap (8 subsets × 396 proteins)
+Folding dG of small domains (MegaScale),fig2,10000,7.592,7.058,8.140,0.318,0.009,0.656,worse than Tm-only,two-way bootstrap (8 subsets × 396 proteins)

@@ -1,0 +1,6 @@
+split,tmonly_mae,tmonly_ci_lo,tmonly_ci_hi,fep_mae,fep_ci_lo,fep_ci_hi,delta_mae,delta_ci_lo,delta_ci_hi,verdict
+original (manuscript),6.7184,6.2227,7.2265,6.3503,5.8510,6.8614,-0.3682,-0.4979,-0.2354,FEP better
+resplit 1,5.9629,5.4756,6.4662,5.7970,5.3211,6.2839,-0.1659,-0.3233,-0.0065,FEP better
+resplit 2,5.9049,5.4158,6.3957,5.7438,5.2692,6.2338,-0.1611,-0.2855,-0.0358,FEP better
+resplit 3,6.1915,5.7119,6.6871,5.9161,5.4468,6.4077,-0.2754,-0.3947,-0.1537,FEP better
+3 resplits pooled,6.0198,5.5692,6.4927,5.8190,5.3757,6.2816,-0.2008,-0.3042,-0.0958,FEP better

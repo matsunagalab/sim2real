@@ -26,6 +26,16 @@
 \usepackage{cite}
 \let\citep\cite
 
+% This file is compiled and submitted separately, so its reference list is
+% numbered independently of the main manuscript. Prefix both the citations and
+% the list with S, as in published BPPB supplements, so that a reader cannot
+% mistake [S1] here for [1] in the main text.
+\renewcommand\citeform[1]{S#1}
+\makeatletter
+\renewcommand\@biblabel[1]{[S#1]}
+\makeatother
+\renewcommand\refname{Supplementary References}
+
 \graphicspath{{figures/}}
 
 \begin{document}

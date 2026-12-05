@@ -4,112 +4,162 @@
 
 Nanobodies are single-domain VHH antibody fragments used as small, modular
 binding proteins
-\citep{Muyldermans2013Nanobodies,Alexander2024Discovery}. Their thermal
-stability affects how reliably they can be expressed, purified, and stored
+\citep{Muyldermans2013Nanobodies,Alexander2024Discovery}. Unlike conventional
+antibodies, a VHH domain folds independently without a light-chain partner,
+relying on a conserved immunoglobulin framework, an extended CDR3 loop, and a
+canonical disulfide bond---and often exhibits reversible refolding after thermal
+denaturation \citep{Muyldermans2013Nanobodies,Kunz2018-qt}. Thermal stability
+governs how reliably nanobodies can be expressed, purified, and stored
 \citep{Kunz2018-qt,Mezzasalma2007-ci,Kumar2000-te}, yet both direct measurements
 and detailed stability simulations remain costly
 \citep{Bekker2019Thermal,Higashida2021-lt,Mohseni2019-lx,Tomimoto2023-ww}.
-Melting temperature (Tm) is a common experimental measure of thermal stability,
-but only a limited number of nanobody Tm values are available for model
-training.
+Melting temperature (Tm) is the standard experimental measure of thermal
+stability. Because a VHH domain differs from typical globular proteins in size,
+architecture, and stabilizing interactions, models trained on other protein
+families or general-purpose stability data cannot be assumed to rank nanobodies
+reliably; training and validation on measured nanobody Tm values are therefore
+indispensable. Only a limited number of such values are available.
 
-Protein language models such as ESM2 learn sequence features from large protein
-databases \citep{Rives2021Biological,Lin2023Evolutionary,Hayes2025-pd}, and
-several methods use these features to predict Tm
-\citep{Blaabjerg2023Rapid,Li2023DeepTM,Alvarez2024TEMPRO,
-Savojardo2024-tv,Ramon2025-oy,Mao2026-yf}. For family-specific prediction,
-measured Tm values are still needed for training and evaluation. Large
-experimental stability sets exist for other protein classes. Tsuboyama et al.,
-for example, reported on the order of $10^5$ high-quality folding-stability
-measurements for single mutants and selected double mutants of several hundred
-natural and designed protein domains \citep{Tsuboyama2023MegaScale}. Those
-domains are only 40--72 residues long, shorter than a VHH domain, and
-differ from it in sequence and measurement type. A model fine-tuned on these
-short domains was less accurate on longer proteins \citep{Chu2024EsmTherm}. Nanobody-specific data and
-validation therefore remain necessary
-\citep{ValdesTresanco2023NbThermo,Zhang2025NbBench,
-Schmirler2024FineTuning}.
+Large experimental stability data sets do exist for other protein classes, but
+they differ substantially in protein architecture and experimental context.
+Tsuboyama et al., for example, reported on the order of $10^5$ high-quality
+folding-stability measurements for single and double mutants of several hundred
+natural and designed protein domains \citep{Tsuboyama2023MegaScale}. However,
+those domains are only 40--72 residues long---much shorter than a VHH
+domain---and report unfolding free energies ($\Delta G$) rather than thermal
+melting temperatures (Tm). Proteome-wide thermal-stability surveys cover far more
+sequences, but they measure melting behaviour in cell lysates or intact cells
+rather than for purified proteins \citep{Jarzab2020Meltome}. Nanobody-specific
+databases, by contrast, remain small, comprising only a few hundred sequences
+\citep{ValdesTresanco2023NbThermo,Zhang2025NbBench}.
 
-Computed properties offer another way to supplement scarce experimental data.
+Transfer learning is the standard response to such data scarcity. Protein
+language models (PLMs) such as ESM2 learn sequence representations from large
+unlabelled protein databases
+\citep{Rives2021Biological,Lin2023Evolutionary,Hayes2025-pd}, and transferring
+those representations---by training a prediction head on frozen embeddings or by
+fine-tuning the encoder---improves prediction across many protein properties
+\citep{Schmirler2024FineTuning}. Stability prediction has followed this route,
+with PLM embeddings and fine-tuned encoders applied to folding free energies and
+to Tm \citep{Blaabjerg2023Rapid,Li2023DeepTM,Savojardo2024-tv,Chu2024EsmTherm},
+including nanobody-specific predictors that achieve useful accuracy when
+hundreds of measured sequences are available
+\citep{Alvarez2024TEMPRO,Ramon2025-oy,Mao2026-yf}. Two limits of this route
+matter here. First, transfer across domains is not automatic: a model fine-tuned
+on the short mega-scale domains was less accurate on longer proteins
+\citep{Chu2024EsmTherm}. Second, with only a few dozen labelled nanobodies, the
+supervised signal is too weak to adapt a large encoder on its own, which
+motivates adding a second, more abundant training signal. Multi-task learning
+provides that mechanism: an auxiliary task sharing the encoder constrains its
+representation, although an auxiliary task carrying little task-relevant signal
+can instead compete with the target and degrade it
+\citep{Kendall2018Uncertainty,Zhang2023NegativeTransfer}.
+
+Computed properties offer an attractive source of such an auxiliary signal.
 Combining a large in silico data set with a smaller experimental one is often
-called simulation-to-real (Sim2Real) learning, and this approach has improved
+called simulation-to-real (Sim2Real) learning, and it has improved
 materials-property prediction in several settings
-\citep{Yamada2019Predicting,Aoki2023Multitask,Minami2025Scaling}. More computed
-examples, however, do not always improve prediction. A calculation may be
-inaccurate for the systems of interest, may cover systems unrelated to the
-target, or may report a quantity only weakly connected to the experiment.
+\citep{Yamada2019Predicting,Aoki2023Multitask,Minami2025Scaling}. Across Sim2Real
+applications generally, however, adding computed examples does not by itself
+guarantee better prediction: the calculation may be inaccurate for the systems
+of interest, may cover systems unrelated to the target, or may report a quantity
+only weakly connected to the experiment. Protein stability prediction faces this
+third constraint far more acutely than typical materials applications. In many
+materials settings the target property itself can be computed, so simulated and
+measured labels describe the same quantity. Tm is the midpoint of a
+thermal-unfolding transition under specified assay conditions, and computing it
+directly by simulation is very difficult, so a surrogate quantity must be used
+instead.
 
-For protein stability, the last of these problems cannot be avoided. The
-computed quantity is only weakly connected to the measurement. Tm is the midpoint
-of a thermal-unfolding transition under specified assay conditions, and computing
-it directly by simulation is very difficult. Stability calculations report other
-quantities instead.
-Free-energy perturbation (FEP) estimates the change in folding free energy
-caused by a mutation ($\Delta\Delta G$) from alchemical simulations
-\citep{Bennett1976BAR}. Rosetta and FoldX estimate the same quantity from empirical
-energy functions \citep{Kellogg2011RosettaDDG,Alford2017Rosetta,Delgado2019FoldX}.
-Molecular dynamics (MD) reports structural
-quantities such as the fraction of native contacts retained during a
-high-temperature trajectory \citep{Best2013NativeContacts}. Each of these
-quantities is related to thermal stability, and none of them is Tm.
+In computational stability studies, several distinct physical quantities have
+been used as surrogates for Tm. Free-energy perturbation (FEP) estimates the
+change in folding free energy caused by a mutation ($\Delta\Delta G$) from
+alchemical simulations \citep{Bennett1976BAR}. Rosetta and FoldX estimate the
+same quantity from empirical energy functions
+\citep{Kellogg2011RosettaDDG,Alford2017Rosetta,Delgado2019FoldX}. Molecular
+dynamics (MD) reports structural quantities such as the fraction of native
+contacts, $Q$, which is a well-established reaction coordinate for describing
+folding and unfolding in atomistic simulations
+\citep{Best2013NativeContacts}; the value of $Q$ retained during a
+high-temperature trajectory has been used to assess the thermal stability of
+single-domain antibodies \citep{Bekker2019Thermal}. Each of these quantities is
+related to thermal stability, and none of them is Tm.
 
-Which of them, then, should a simulation compute if the goal is to predict Tm,
-and which sequences should it be computed for? Both choices are made before any
-simulation runs and are expensive to revise afterwards. The sequences can be a
-heterogeneous set assembled from many different nanobody structures, which
-carries unwanted differences such as varying sequence length. Alternatively they
-can come from a single mutation scan around one fixed structure, which holds the
-background constant and isolates the effect of each mutation. The quantity, in
-turn, can be $\Delta\Delta G$ from FEP, a Rosetta score, or an MD native-contact
-value, and these need not carry the same information about Tm.
+Determining which physical quantity a simulation should compute to aid Tm
+prediction, and for which sequences it should be evaluated, is therefore a
+critical design problem. Both choices must be fixed before any simulation runs
+and are costly to revise afterward. For sequence selection, one can assemble a
+heterogeneous panel from diverse nanobody structures, which spans broad sequence
+variation but introduces confounding differences such as varying sequence
+lengths. Alternatively, one can perform a single-mutation scan on a fixed
+scaffold, holding the structural background constant to isolate individual
+mutational effects. For the physical quantity, one can compute $\Delta\Delta G$
+from alchemical free-energy simulation, $\Delta\Delta G$ from an empirical energy
+function, or a structural observable from MD, each of which may carry different
+information relevant to Tm.
 
-To address this question, we evaluated several computed quantities in the same
-low-data Tm task. These were mutation free energies from FEP, Rosetta scores for
-the single point mutations, FoldX $\Delta\Delta G$ predictions, Rosetta scores for
-random or ESM2-proposed variants, and MD native-contact values. FEP and MD were run on the
-same variants of the same two structures, the anti-lysozyme VHH 1MEL
+We separated the two choices into two controlled comparisons, each varying one
+factor while holding the other fixed. The first isolates the effect of sequence
+selection by comparing two MD label sets built with the same 400~K protocol and
+native-contact definition---one a single-mutation scan of two fixed structures
+and the other a sequence-diverse set of many nanobody structures---so that only
+the sequences covered differ. The second isolates the effect of the physical
+quantity by comparing FEP $\Delta\Delta G$, FoldX $\Delta\Delta G$, Rosetta
+$\Delta\Delta G$, and MD native-contact $Q$, all computed on an identical set of
+single-point mutations of the same two structures, the anti-lysozyme VHH 1MEL
 \citep{Desmyter1996CamelVHH} and the anti-cholera-toxin VHH 4IDL
-\citep{Legler2013AntiCholeraVHH} (Fig.~\ref{fig:learning_framework}b), with a
-comparable amount of simulation per variant, so the two quantities were compared
-at a similar computational cost.
-For MD we also built a heterogeneous data set of many nanobody structures. The two MD
-data sets used the same contact definition and averaging window and differed
-only in the variants they covered. For each data set we trained a
-multi-task model that predicts Tm and one computed quantity from a shared ESM2
-sequence representation (Fig.~\ref{fig:learning_framework}a). Model
-hyperparameters were selected using only experimental Tm validation data. The selected models were
-then compared using paired absolute errors for the same 396 test sequences,
-which were used neither for training nor for model selection
-(Fig.~\ref{fig:learning_framework}c). Here, we use
-``transfer'' to mean a reduction in test Tm error after adding computed data.
+\citep{Legler2013AntiCholeraVHH} (Fig.~\ref{fig:learning_framework}b). FEP and MD
+were run with a comparable amount of simulation per variant, ensuring that these
+two quantities were evaluated at a similar computational cost. We additionally
+scored random and ESM2-proposed variants of the same structures with Rosetta to
+examine whether variant-selection strategy influences transfer performance. For
+each auxiliary data set, we trained the same multi-task model, which predicts Tm
+and one computed quantity from a shared ESM2 representation kept either frozen or
+fine-tuned (Fig.~\ref{fig:learning_framework}a). Hyperparameters and checkpoints
+were selected using only experimental Tm validation data, and the selected models
+were evaluated using paired absolute errors on the same 396 held-out test
+sequences, used neither for training nor for model selection
+(Fig.~\ref{fig:learning_framework}c). Throughout, we use ``transfer'' to mean a
+reduction in test Tm error after adding computed data.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figure_1_concept_protocol_v2}
+\includegraphics[width=\textwidth]{figure_1_concept_protocol_v3}
 \caption{Study overview.
 (a) Multi-task model. A nanobody sequence and a task identifier (experimental or
 computed) are encoded by ESM2, which is kept frozen or fine-tuned. The shared
-sequence embedding, tagged by task, then passes through a single shared trunk of
-linear layers, from which separate output layers produce a Tm prediction and a
-computed-label prediction.
-(b) The two nanobody structures used for the FEP and single mutation scan labels, the
-anti-lysozyme VHH 1MEL and the anti-cholera-toxin VHH 4IDL, with a CDR loop
-highlighted.
+sequence embedding passes through a single shared trunk of linear layers, from
+which two separate output layers, or heads, produce the predictions: the Tm head
+predicts the melting temperature and the computed-label head predicts the scaled
+computed property used as the auxiliary target. The task identifier selects which
+head is read for a given example. Only the Tm head is used at prediction time;
+the computed-label head exists to let the computed labels shape the shared
+representation during training.
+(b) The two nanobody structures used for the FEP and single mutation scan labels,
+the anti-lysozyme VHH 1MEL and the anti-cholera-toxin VHH 4IDL, with CDR3 shown
+in orange. The two differ in CDR3 conformation: in 1MEL the loop folds back over
+the domain, whereas in 4IDL it projects away from it as an upright
+$\beta$-hairpin.
 (c) The low-data split. Models were trained on 57 Tm sequences together with the
-computed auxiliary labels, selected on 114 validation sequences, and evaluated as
-an ensemble on 396 held-out test sequences.}
+computed auxiliary labels and selected on 114 validation sequences, and the
+selected setting was then evaluated on 396 held-out test sequences. Settings were
+ranked using three-seed ensembles; the physical-observable comparison then
+ensembled 24 models for the test result, while the data-design comparison used
+eight label subsets, each a three-seed ensemble.}
 \label{fig:learning_framework}
 \end{figure*}
 
-Both choices changed whether transfer occurred. Among the computed quantities,
-FEP $\Delta\Delta G$ gave the lowest test error with both the frozen and the
-fine-tuned ESM2 encoder and was the only computed label that lowered error significantly
-in both; FoldX $\Delta\Delta G$ helped with the frozen encoder and outperformed
-Rosetta, while the MD native-contact and Rosetta labels gave little or no
-improvement. Among the two ways of choosing sequences, the sequence-diverse
-heterogeneous set lowered error once the encoder was fine-tuned, whereas the
-single mutation scan did not. Data-set size alone did not predict transfer, and sets
-of similar size helped by different amounts. Together these results argue that limited
-computing time is best spent on a quantity close to the measured property,
-computed with a method that transfers, and on a sequence set diverse enough to
-reshape the encoder, rather than on more labels or a single fixed scan.
+Among the physical quantities, FEP $\Delta\Delta G$ gave the lowest test error
+and was the only computed label to lower error significantly with both encoders;
+FoldX $\Delta\Delta G$ helped with the frozen encoder and outperformed Rosetta,
+whereas the MD native-contact and Rosetta labels gave little or no improvement,
+showing that the choice of method matters even between two estimators of the same
+quantity. Between the two sequence-selection strategies, the sequence-diverse
+heterogeneous set lowered error only when the encoder was fine-tuned, whereas the
+single-mutation scan did not help in either encoder, indicating that sequence
+diversity pays off only when the representation can adapt to it. Label count
+alone did not determine transfer, as data sets of similar size yielded markedly
+different gains. Taken together, these results indicate that limited computing
+time is best spent computing a quantity closely aligned with the target
+property---using an accurate, transferable method---across a sequence set
+diverse enough to reshape the encoder, rather than simply generating more labels.

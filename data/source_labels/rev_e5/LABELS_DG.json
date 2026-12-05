@@ -1,0 +1,35 @@
+{
+  "purpose": "E5 data (ii) expressed as an absolute per-sequence quantity: folding free energy dG_ML of the variant itself, replacing the parent-relative ddG_ML. Uniform subset sampling gives about 1.4 mutations per parent at n = 320, so a relative label has no within-parent contrast to be read against; an absolute one does.",
+  "source_file": "data/external/megascale/dataset3_train_0000.parquet",
+  "config": "dataset3 (wild-type dG < 4.75 kcal/mol)",
+  "reference_pool": "data/source_labels/rev_e5/megascale_single.csv",
+  "reference_sha256_16": "f8b6d0d8e87ddb32",
+  "label_column": "dg_scaled01",
+  "n_rows": 389068,
+  "n_wt_domains": 412,
+  "n_wt_clusters": 130,
+  "dG_ML_mean": 2.1158,
+  "dG_ML_sd": 1.2786,
+  "dG_ML_min": -0.9999,
+  "dG_ML_max": 4.9996,
+  "frac_at_assay_floor_-1": 1.542e-05,
+  "frac_at_assay_ceiling_5": 2.57e-06,
+  "spearman_dG_vs_ddG": 0.6778,
+  "ddG_reconstruction_residual_kcal": {
+    "median": 0.0137,
+    "max": 0.1969,
+    "note": "dG_ML(variant) - dG_ML(parent) against ddG_ML, over all 389,068 rows"
+  },
+  "seq_len_min": 32,
+  "seq_len_max": 72,
+  "seq_len_median": 56,
+  "sign_convention": "dG_ML larger = more stable, the same direction as this repository's ddg_neg, so no flip; 1.0000 of the 45478 mutations with ddG_ML > 0.2 kcal/mol sit above their parent's dG",
+  "scaler": "RobustScaler + Yeo-Johnson (standardised) + MinMaxScaler, refit on dG_ML; the ddG fit cannot be reused because the distributions differ",
+  "unchanged": [
+    "megascale_single.csv",
+    "meltome_mixed_train.csv",
+    "meltome_mixed_test.csv",
+    "meltome_mixed_train_dedup.csv"
+  ],
+  "sha256_16": "8ee51144911bf145"
+}

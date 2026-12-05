@@ -1,0 +1,568 @@
+{
+  "experiment": "E5",
+  "encoder_mode": "frozen",
+  "provenance": {
+    "git_commit": "d45c086",
+    "encoder_mode": "frozen",
+    "protocol": "Fig. 2 data-design protocol; hp from run_design_comparison.SHARED_HP",
+    "hyperparameters": "MODEL_ARCH=shared, DDG_HEAD_MODE=separate, LEARNING_RATE=0.001, WEIGHT_DECAY=0.02, DROPOUT_RATE=0.05",
+    "replicates": "8 nested-prefix subsets \u00d7 3 model seeds = 24 fits per point",
+    "bootstrap": "10,000 resamples, seeded, percentile CI (2.5, 97.5)",
+    "evaluation_split": "data/nbbench/test.csv, 396 sequences",
+    "tm_splits": "the manuscript's tracked splits, unmodified: train 57 (sha256 89bee7aa23e8dce5), val 114 (sha256 94898ee2c88da220), test 396 (sha256 7cdf6ef0bb12b05d); no E4 resplit is used, and the 8 subsets per point are auxiliary-label draws, not nanobody splits",
+    "tmonly_gap_c": "0.0019",
+    "label_pools": "data/source_labels/rev_e5/megascale_single.csv (389,068 rows), data/source_labels/rev_e5/meltome_mixed_train.csv (22,218 rows)",
+    "max_length": "1024 for Meltome conditions, 160 for MegaScale and all tracked results",
+    "cost_estimate": "results/rev_e5_cost_estimate/",
+    "meltome_repeated_sequences": "22,218 rows cover 18,199 distinct sequences (18.1% repeats, within-sequence Tm SD median 2.401 \u00b0C)"
+  },
+  "baselines": {
+    "tmonly_fig2_mae": 7.274106026245511,
+    "tmonly_fig3_mae": 7.2721731651816786,
+    "gap_c": 0.0019328610638327248
+  },
+  "runs": {
+    "rev_e5_p1_meltome_zeroshot_n320_frozen": {
+      "max_length": 1024,
+      "pool": "data/source_labels/rev_e5/meltome_mixed_train.csv",
+      "pool_rows": 22218,
+      "mae_mean": 15.108127551527797
+    },
+    "rev_e5_p1_meltome_zeroshot_n10000_frozen": {
+      "max_length": 1024,
+      "pool": "data/source_labels/rev_e5/meltome_mixed_train.csv",
+      "pool_rows": 22218,
+      "mae_mean": 12.092922068811582
+    },
+    "rev_e5_p2_meltome_aux_n20_frozen": {
+      "max_length": 1024,
+      "pool": "data/source_labels/rev_e5/meltome_mixed_train.csv",
+      "pool_rows": 22218,
+      "mae_mean": 7.366355502263994
+    },
+    "rev_e5_p2_meltome_aux_n80_frozen": {
+      "max_length": 1024,
+      "pool": "data/source_labels/rev_e5/meltome_mixed_train.csv",
+      "pool_rows": 22218,
+      "mae_mean": 7.3079715408582295
+    },
+    "rev_e5_p2_meltome_aux_n160_frozen": {
+      "max_length": 1024,
+      "pool": "data/source_labels/rev_e5/meltome_mixed_train.csv",
+      "pool_rows": 22218,
+      "mae_mean": 7.288744090071619
+    },
+    "rev_e5_p2_meltome_aux_n320_frozen": {
+      "max_length": 1024,
+      "pool": "data/source_labels/rev_e5/meltome_mixed_train.csv",
+      "pool_rows": 22218,
+      "mae_mean": 7.309724082458063
+    },
+    "rev_e5_p2_meltome_aux_n640_frozen": {
+      "max_length": 1024,
+      "pool": "data/source_labels/rev_e5/meltome_mixed_train.csv",
+      "pool_rows": 22218,
+      "mae_mean": 7.248290341715652
+    },
+    "rev_e5_p2_meltome_aux_n2000_frozen": {
+      "max_length": 1024,
+      "pool": "data/source_labels/rev_e5/meltome_mixed_train.csv",
+      "pool_rows": 22218,
+      "mae_mean": 7.273581024308148
+    },
+    "rev_e5_p2_meltome_aux_n10000_frozen": {
+      "max_length": 1024,
+      "pool": "data/source_labels/rev_e5/meltome_mixed_train.csv",
+      "pool_rows": 22218,
+      "mae_mean": 7.326192655699425
+    },
+    "rev_e5_p3_megascale_aux_n20_frozen": {
+      "max_length": 160,
+      "pool": "data/source_labels/rev_e5/megascale_single.csv",
+      "pool_rows": 389068,
+      "mae_mean": 7.312395746814848
+    },
+    "rev_e5_p3_megascale_aux_n80_frozen": {
+      "max_length": 160,
+      "pool": "data/source_labels/rev_e5/megascale_single.csv",
+      "pool_rows": 389068,
+      "mae_mean": 7.240556893507766
+    },
+    "rev_e5_p3_megascale_aux_n160_frozen": {
+      "max_length": 160,
+      "pool": "data/source_labels/rev_e5/megascale_single.csv",
+      "pool_rows": 389068,
+      "mae_mean": 7.262406030328458
+    },
+    "rev_e5_p3_megascale_aux_n320_frozen": {
+      "max_length": 160,
+      "pool": "data/source_labels/rev_e5/megascale_single.csv",
+      "pool_rows": 389068,
+      "mae_mean": 7.277237757220483
+    },
+    "rev_e5_p3_megascale_aux_n640_frozen": {
+      "max_length": 160,
+      "pool": "data/source_labels/rev_e5/megascale_single.csv",
+      "pool_rows": 389068,
+      "mae_mean": 7.250670928183956
+    },
+    "rev_e5_p3_megascale_aux_n2000_frozen": {
+      "max_length": 160,
+      "pool": "data/source_labels/rev_e5/megascale_single.csv",
+      "pool_rows": 389068,
+      "mae_mean": 7.212624734603358
+    },
+    "rev_e5_p3_megascale_aux_n10000_frozen": {
+      "max_length": 160,
+      "pool": "data/source_labels/rev_e5/megascale_single.csv",
+      "pool_rows": 389068,
+      "mae_mean": 7.34853576112331
+    }
+  },
+  "pool_overlap": {
+    "meltome_mixed_train.csv": {
+      "n_unique_sequences": 18199,
+      "overlap_with_nbbench": 0
+    },
+    "megascale_single.csv": {
+      "n_unique_sequences": 388884,
+      "overlap_with_nbbench": 0
+    }
+  },
+  "pool_duplicates": {
+    "meltome_mixed_train.csv": {
+      "n_rows": 22218,
+      "n_distinct_sequences": 18199,
+      "n_sequences_repeated": 2403,
+      "n_duplicate_rows": 4019,
+      "frac_duplicate_rows": 0.1809,
+      "max_copies": 11,
+      "within_sequence_label_sd_median": 2.401,
+      "overall_label_sd": 10.978
+    },
+    "megascale_single.csv": {
+      "n_rows": 389068,
+      "n_distinct_sequences": 388884,
+      "n_sequences_repeated": 184,
+      "n_duplicate_rows": 184,
+      "frac_duplicate_rows": 0.0005,
+      "max_copies": 2,
+      "within_sequence_label_sd_median": 0.788,
+      "overall_label_sd": 1.019
+    }
+  },
+  "zeroshot": {
+    "rev_e5_p1_meltome_zeroshot_n320_frozen": {
+      "mae_raw": 15.108127551527797,
+      "mae_shift_train57": 8.242871723823177,
+      "mae_shift_oracle": 8.24495354767895,
+      "shift_train57_c": 14.214761616439581,
+      "mae_indomain": 6.697619826764912,
+      "pred_sd_c": 0.8536200650117416
+    },
+    "rev_e5_p1_meltome_zeroshot_n10000_frozen": {
+      "mae_raw": 12.092922068811582,
+      "mae_shift_train57": 8.311477655730743,
+      "mae_shift_oracle": 8.312922118847405,
+      "shift_train57_c": 10.551275771503983,
+      "mae_indomain": 5.4204464101071475,
+      "pred_sd_c": 0.7673486078818508
+    }
+  },
+  "constant_predictor": {
+    "constant_c": 66.93478921175438,
+    "mae": 8.25262565211235,
+    "ci": [
+      7.702087102317892,
+      8.82249623325907
+    ],
+    "test_sd_c": 10.012571767518184
+  },
+  "table": [
+    {
+      "condition": "Tm-only (Fig. 2 protocol)",
+      "protocol": "fig2",
+      "n": null,
+      "mae": 7.274106026245511,
+      "mae_ci": [
+        6.7421983430188925,
+        7.805415010197728
+      ],
+      "dmae": null,
+      "dmae_ci": null,
+      "verdict": null,
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "condition": "Heterogeneous nanobody MD panel",
+      "protocol": "fig2",
+      "n": 20,
+      "mae": 7.3431586638766735,
+      "mae_ci": [
+        6.817231896907563,
+        7.880487128001732
+      ],
+      "dmae": 0.0690526376311622,
+      "dmae_ci": [
+        -0.06180616671105495,
+        0.2063958304863529
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "condition": "Heterogeneous nanobody MD panel",
+      "protocol": "fig2",
+      "n": 80,
+      "mae": 7.24296247376319,
+      "mae_ci": [
+        6.71936354567766,
+        7.780794637651268
+      ],
+      "dmae": -0.03114355248232137,
+      "dmae_ci": [
+        -0.10200586005518597,
+        0.04841175730213738
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "condition": "Heterogeneous nanobody MD panel",
+      "protocol": "fig2",
+      "n": 160,
+      "mae": 7.215033154405243,
+      "mae_ci": [
+        6.692721488602024,
+        7.7416975051479175
+      ],
+      "dmae": -0.05907287184026799,
+      "dmae_ci": [
+        -0.13492356080640694,
+        0.01738280075522704
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "condition": "Heterogeneous nanobody MD panel",
+      "protocol": "fig2",
+      "n": 320,
+      "mae": 7.183727440749209,
+      "mae_ci": [
+        6.667292654607367,
+        7.711287230974781
+      ],
+      "dmae": -0.0903785854963024,
+      "dmae_ci": [
+        -0.17935866197179665,
+        0.01225689480410054
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "condition": "FEP (Fig. 3 protocol)",
+      "protocol": "fig3",
+      "n": 640,
+      "mae": 7.0274666047028935,
+      "mae_ci": [
+        6.50782906024205,
+        7.5462128588143065
+      ],
+      "dmae": -0.24470656047878625,
+      "dmae_ci": [
+        -0.4504356503175269,
+        -0.0361867805392263
+      ],
+      "verdict": "better than Tm-only",
+      "interval": "paired bootstrap (396 proteins)"
+    },
+    {
+      "condition": "Tm-only (Fig. 3 protocol)",
+      "protocol": "fig3",
+      "n": null,
+      "mae": 7.2721731651816786,
+      "mae_ci": [
+        6.7440420059180255,
+        7.806049371018751
+      ],
+      "dmae": null,
+      "dmae_ci": null,
+      "verdict": null,
+      "interval": "absolute, 396-protein resample"
+    },
+    {
+      "condition": "General-protein Tm only (zero-shot)",
+      "protocol": "fig2",
+      "n": 320,
+      "mae": 8.242871723823177,
+      "mae_ci": [
+        7.678163000568944,
+        8.818193932927183
+      ],
+      "dmae": 0.9687656975776653,
+      "dmae_ci": [
+        0.5198511056242319,
+        1.4182563674232826
+      ],
+      "verdict": "worse than Tm-only",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "condition": "General-protein Tm only (zero-shot)",
+      "protocol": "fig2",
+      "n": 10000,
+      "mae": 8.311477655730743,
+      "mae_ci": [
+        7.755363478849937,
+        8.882753072901751
+      ],
+      "dmae": 1.0373716294852313,
+      "dmae_ci": [
+        0.5679886475524064,
+        1.4895805236842932
+      ],
+      "verdict": "worse than Tm-only",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "condition": "General-protein Tm as auxiliary",
+      "protocol": "fig2",
+      "n": 20,
+      "mae": 7.366355502263995,
+      "mae_ci": [
+        6.834865229938867,
+        7.897021461467712
+      ],
+      "dmae": 0.09224947601848399,
+      "dmae_ci": [
+        -0.012823462329998358,
+        0.20166283092910187
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "condition": "General-protein Tm as auxiliary",
+      "protocol": "fig2",
+      "n": 80,
+      "mae": 7.3079715408582295,
+      "mae_ci": [
+        6.778267454223639,
+        7.84998050266343
+      ],
+      "dmae": 0.03386551461271825,
+      "dmae_ci": [
+        -0.04971132620669527,
+        0.11584385487287134
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "condition": "General-protein Tm as auxiliary",
+      "protocol": "fig2",
+      "n": 160,
+      "mae": 7.288744090071619,
+      "mae_ci": [
+        6.766993496256833,
+        7.83197090224207
+      ],
+      "dmae": 0.014638063826107661,
+      "dmae_ci": [
+        -0.06684789756408135,
+        0.0934696645655836
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "condition": "General-protein Tm as auxiliary",
+      "protocol": "fig2",
+      "n": 320,
+      "mae": 7.309724082458064,
+      "mae_ci": [
+        6.790683114399054,
+        7.844734497461053
+      ],
+      "dmae": 0.03561805621255232,
+      "dmae_ci": [
+        -0.07045999112018046,
+        0.1805951957911907
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "condition": "General-protein Tm as auxiliary",
+      "protocol": "fig2",
+      "n": 640,
+      "mae": 7.248290341715652,
+      "mae_ci": [
+        6.727800061737079,
+        7.769231843788479
+      ],
+      "dmae": -0.025815684529859162,
+      "dmae_ci": [
+        -0.11975168137115703,
+        0.06883207917090152
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "condition": "General-protein Tm as auxiliary",
+      "protocol": "fig2",
+      "n": 2000,
+      "mae": 7.273581024308148,
+      "mae_ci": [
+        6.741140419211622,
+        7.815598082031935
+      ],
+      "dmae": -0.0005250019373637116,
+      "dmae_ci": [
+        -0.13026263350244027,
+        0.12895567431668695
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "condition": "General-protein Tm as auxiliary",
+      "protocol": "fig2",
+      "n": 10000,
+      "mae": 7.326192655699425,
+      "mae_ci": [
+        6.796730815209343,
+        7.865158701576964
+      ],
+      "dmae": 0.05208662945391396,
+      "dmae_ci": [
+        -0.1322531350356648,
+        0.2357124106191723
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "condition": "MegaScale \u0394G as auxiliary",
+      "protocol": "fig2",
+      "n": 20,
+      "mae": 7.312395746814849,
+      "mae_ci": [
+        6.784695228280758,
+        7.848348316896449
+      ],
+      "dmae": 0.03828972056933733,
+      "dmae_ci": [
+        -0.05769363711823239,
+        0.1425782747213805
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "condition": "MegaScale \u0394G as auxiliary",
+      "protocol": "fig2",
+      "n": 80,
+      "mae": 7.240556893507766,
+      "mae_ci": [
+        6.714525321727332,
+        7.7702708505104665
+      ],
+      "dmae": -0.03354913273774507,
+      "dmae_ci": [
+        -0.12481464067269628,
+        0.042101357687699535
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "condition": "MegaScale \u0394G as auxiliary",
+      "protocol": "fig2",
+      "n": 160,
+      "mae": 7.262406030328458,
+      "mae_ci": [
+        6.731618797101312,
+        7.7988513770554935
+      ],
+      "dmae": -0.011699995917052952,
+      "dmae_ci": [
+        -0.07423380021863146,
+        0.05080523605648174
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "condition": "MegaScale \u0394G as auxiliary",
+      "protocol": "fig2",
+      "n": 320,
+      "mae": 7.277237757220484,
+      "mae_ci": [
+        6.758944072840641,
+        7.811685652709779
+      ],
+      "dmae": 0.0031317309749727684,
+      "dmae_ci": [
+        -0.08835068630851126,
+        0.10626625412490866
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "condition": "MegaScale \u0394G as auxiliary",
+      "protocol": "fig2",
+      "n": 640,
+      "mae": 7.250670928183957,
+      "mae_ci": [
+        6.717308351021318,
+        7.783350273155788
+      ],
+      "dmae": -0.023435098061554527,
+      "dmae_ci": [
+        -0.10702363630115697,
+        0.0581862022404539
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "condition": "MegaScale \u0394G as auxiliary",
+      "protocol": "fig2",
+      "n": 2000,
+      "mae": 7.212624734603357,
+      "mae_ci": [
+        6.703588564516494,
+        7.744406945369673
+      ],
+      "dmae": -0.061481291642154545,
+      "dmae_ci": [
+        -0.1622944938951688,
+        0.04457820296229588
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "condition": "MegaScale \u0394G as auxiliary",
+      "protocol": "fig2",
+      "n": 10000,
+      "mae": 7.348535761123311,
+      "mae_ci": [
+        6.83303613531057,
+        7.875698215878163
+      ],
+      "dmae": 0.0744297348777998,
+      "dmae_ci": [
+        -0.12774132275603187,
+        0.2900873055989068
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    }
+  ]
+}

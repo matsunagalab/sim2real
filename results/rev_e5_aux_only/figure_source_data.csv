@@ -1,0 +1,5 @@
+figure_file,panel,encoder,condition,n,mae_c,mae_ci_lo,mae_ci_hi,dmae_vs_tmonly_c,dmae_ci_lo,dmae_ci_hi,verdict,interval_kind
+rev_e5_fig_aux_only,a,frozen,General-protein Tm (Meltome Atlas),320,7.3097,6.7907,7.8447,0.0356,-0.0705,0.1806,ns,two-way bootstrap (8 subsets × 396 proteins)
+rev_e5_fig_aux_only,a,frozen,Mutational dG (MegaScale),320,7.2772,6.7589,7.8117,0.0031,-0.0884,0.1063,ns,two-way bootstrap (8 subsets × 396 proteins)
+rev_e5_fig_aux_only,a,frozen,General-protein Tm (Meltome Atlas),10000,7.3262,6.7967,7.8652,0.0521,-0.1323,0.2357,ns,two-way bootstrap (8 subsets × 396 proteins)
+rev_e5_fig_aux_only,a,frozen,Mutational dG (MegaScale),10000,7.3485,6.8330,7.8757,0.0744,-0.1277,0.2901,ns,two-way bootstrap (8 subsets × 396 proteins)

@@ -1,8 +1,186 @@
 % supplementary.tex
 
 \renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+% BPPB labels supplementary items "Supplementary Figure S1", "Supplementary
+% Table S1" (Instructions for Authors, 5(4)e), so the float name carries the
+% word here rather than being written into each caption.
+\renewcommand{\figurename}{Supplementary Figure}
+\renewcommand{\tablename}{Supplementary Table}
 
-\begin{figure}[h]
+% ===========================================================================
+\section*{Supplementary Methods}
+% ===========================================================================
+
+The procedures below were added after the first submission and apply only to
+the analyses reported in this document. Everything they do not state is
+unchanged from the Materials and methods of the main text: the same ESM2
+encoder, the same experimental Tm data and its 57/114/396 split, the same
+Huber loss and checkpoint rule, the same 24-model ensembling, and the same test
+evaluation on the 396 held-out sequences. In particular, no procedure below
+used the 396-sequence test set for any selection, and no auxiliary label set
+was used as an estimate of Tm.
+
+\subsection*{Shuffled-label control}
+\label{supp:methods_shuffle}
+
+To separate the information the labels carry from the effect of having a second
+task at all, we permuted the correspondence between sequences and FEP labels
+within each structure, under three seeds. Each structure's label multiset is
+preserved exactly, which we assert when the tables are built, so the auxiliary
+task keeps its size, its label distribution, and its loss scale, and loses only
+the pairing. Because the hyperparameters of the main-text FEP and Tm-only
+conditions differ, we also trained a Tm-only model, with no auxiliary task,
+under the FEP condition's hyperparameters in each encoder setting. That control
+lets the difference between FEP and Tm-only be read as three steps that sum to
+it by construction: the change of settings, the presence of an auxiliary task,
+and the content of its labels. It is a control only, and the $\Delta$MAE values
+reported anywhere in this work remain relative to the main-text Tm-only
+baselines.
+
+\subsection*{Noise added to the computed labels}
+\label{supp:methods_noise}
+
+To ask how an error in the computed labels propagates into Tm accuracy, we
+retrained the FEP condition with Gaussian noise of a known size added to the
+labels. Noise of standard deviation $\sigma \in \{1, 2, 3, 5, 10\}$
+kcal~mol$^{-1}$ was drawn independently for each variant and added to the raw
+$\Delta\Delta G$ in kcal~mol$^{-1}$, that is, before the label transform rather
+than after it, so that $\sigma$ keeps its physical meaning. The transform
+described in the main text (robust scaling, Yeo--Johnson transformation with
+standardization, then min--max scaling) was then re-fit on the perturbed values
+of each structure's full variant table and the shared 421 and 389 variants were
+taken from the result, reproducing exactly how the published labels were made.
+At $\sigma = 0$ this procedure returns the published label column to within
+$10^{-16}$, which we assert when the tables are built; the $\sigma = 0$ point in
+the figures is therefore the main-text FEP run itself, not a retrained copy.
+Three independent noise draws were made at each $\sigma$, giving 15 trained
+conditions per encoder setting. The raw $\Delta\Delta G$ standard deviations are
+4.685 kcal~mol$^{-1}$ for 1MEL and 4.371 for 4IDL, so these five noise levels
+correspond to 0.21--2.13 and 0.23--2.29 standard deviations, respectively, and
+bracket the point at which the label distribution is overwhelmed.
+
+\subsection*{Re-splitting the experimental Tm data}
+\label{supp:methods_resplit}
+
+To ask whether the result depends on one particular division of the small
+experimental set, we redrew the 57 training and 114 validation sequences. The
+pool of 171 was permuted under three seeds and divided again at the same 57:114
+ratio. The 396-sequence test set was held fixed and never entered the
+re-splitting, which is what makes the three re-splits comparable with each other
+and with the published split; the released code has no path by which it could
+move. Before anything was written we verified that the pool is exactly the union
+of the two published files, that no sequence is duplicated within it or shared
+with the test set, that each re-split is a partition of the pool, and that the
+three differ from each other and from the published split. The published files
+were not modified; each re-split was written as a derived pair of files, and the
+resolved paths are recorded in the output of every run so that a reader can
+confirm the test set did not move. For each re-split we trained an FEP model and
+a Tm-only model as a pair, each a 24-model ensemble at $n = 320$ per structure.
+
+Two limits of this check should be read with it. Hyperparameters were held at
+the values selected for the published split rather than searched again, so what
+varies across re-splits is the checkpoint selection, not the search; the check
+therefore asks whether the benefit survives a different split, not whether it
+survives a repeated search. And because each re-split trains on different
+sequences, its absolute MAE is not comparable across re-splits. Only the
+within-split difference between the two arms is.
+
+\subsection*{General-protein data as the auxiliary task}
+\label{supp:methods_general}
+
+To ask whether broader protein data can take the place of labels computed on
+the target structures, we repeated the auxiliary-task comparison with two data
+sets that cover the protein universe rather than one family.
+
+\textbf{Data sets.}
+General-protein melting temperatures were taken from the Meltome Atlas
+\citep{Jarzab2020Meltome} in the cross-species (``mixed'') split distributed
+with the FLIP benchmark \citep{Dallago2021FLIP}, which clusters sequences at
+20\% identity with MMseqs2 and divides the clusters 80/20. These are thermal
+proteome profiling measurements made in cell lysates and in cells, not melting
+temperatures of purified proteins, and their distribution sits about
+17~$^{\circ}$C below that of the nanobodies. Of the 27{,}951 entries we dropped
+the 2{,}902 (10.4\%) longer than 1{,}022 residues rather than truncating them,
+because the label is the melting temperature of the whole protein; 22{,}218
+measurements remained on the training side. Folding stabilities of small
+domains were taken from the mega-scale cDNA-display proteolysis measurements of
+Tsuboyama et al.\ \citep{Tsuboyama2023MegaScale}, in the configuration
+restricted to wild-type domains with $\Delta G < 4.75$ kcal~mol$^{-1}$, over
+which their maximum-likelihood estimates are well determined. We kept its
+389{,}068 single-point mutants, whose sequences are 32--72 residues long, and
+labelled each with the folding free energy $\Delta G$ of that variant sequence
+itself rather than with its stability change relative to its parent domain:
+subsets are drawn uniformly from 412 wild types, so a subset of 320 holds about
+1.4 variants per parent and a parent-relative label would have no second variant
+of the same parent to be read against. The two data sets are external and were
+used only as auxiliary labels; neither contributed to any Tm prediction target.
+
+\textbf{Label preparation and token length.}
+Each auxiliary label set was scaled to $[0,1]$ as elsewhere in this work, with
+the scalers fit on the auxiliary training side alone. The folding free energies
+passed through the same chain as the computed $\Delta\Delta G$ labels; the
+general-protein melting temperatures passed through the chain used for
+experimental Tm, that is, robust scaling followed by min--max scaling. Because
+the Meltome sequences are far longer than a VHH domain, the token limit was
+raised from 160 to 1{,}024 for the Meltome conditions only. This does not
+compromise comparability with the rest of the study: the encoder pools the
+leading token and receives an attention mask, so padding length does not alter
+its output, and the limit is recorded in the output of every run.
+
+\textbf{Training and evaluation.}
+These conditions followed the data-design protocol of the main text
+(Fig.~2 of the main text) rather than the physical-observable protocol: a
+frozen encoder, a single auxiliary head weighted equally with the Tm head,
+hyperparameters fixed in advance rather than searched per condition, no
+auxiliary holdout, and eight nested-prefix subsets of the auxiliary pool
+combined with three model-initialization seeds, giving 24 fits per point. Each
+data set was run at 320 auxiliary labels per model, the budget of the
+heterogeneous nanobody MD panel, and at 10{,}000. Intervals are the two-way
+bootstrap of that protocol, resampling both the eight subset replicates and the
+396 test sequences, and $\Delta$MAE is taken against the Tm-only baseline of
+the same protocol, 7.27~$^{\circ}$C. Because the two protocols differ, these
+conditions are compared with the computed-label conditions on the common
+Tm-only baseline rather than against each other directly.
+
+\textbf{Repeated measurements.}
+The Meltome Atlas reports the same protein in more than one experiment, so its
+rows are measurements rather than distinct sequences: the 22{,}218 training rows
+cover 18{,}199 proteins, and repeated sequences carry disagreeing melting
+temperatures, with a median within-sequence standard deviation of
+2.4~$^{\circ}$C. That noise acts in the direction of our conclusion, so we
+repeated the series on a deduplicated pool in which repeats were averaged.
+Every label budget from 20 to 10{,}000 remained indistinguishable from the
+Tm-only baseline, and the deduplicated and published pools were
+indistinguishable from one another, the largest difference being
+0.059~$^{\circ}$C with every interval containing zero. Averaging the repeats
+does not remove the disagreement between the underlying measurements; it shows
+only that the result does not rest on it.
+
+\subsection*{Statistics}
+\label{supp:methods_stats}
+
+All intervals in this document are nominal 95\% bootstrap intervals from
+10{,}000 resamples at the 2.5th and 97.5th percentiles, and are not corrected
+for the number of conditions compared. Differences between two conditions are
+paired: the same resampled sequence indices are applied to both error vectors,
+so the between-sequence variance, which is common to every condition, cancels.
+A paired interval is therefore much narrower than the interval on either
+condition's absolute MAE, which for this test set is about
+1.0~$^{\circ}$C wide; the two answer different questions, and only the paired
+one addresses whether one condition improves on another. Where a condition was
+repeated under several noise, shuffle, or split seeds, the seeds are pooled by
+averaging each test sequence's absolute error over the seeds before pairing,
+and the individual seed values are also reported so that the spread remains
+visible.
+
+\clearpage
+
+% ===========================================================================
+\section*{Supplementary Figures}
+% ===========================================================================
+
+\begin{figure}[tp]
 \centering
 \includegraphics[width=0.62\textwidth]{supp_fig02_transfer_controls}
 \caption{The FEP result held across ESM2 encoder sizes. FEP-minus-Tm-only MAE
@@ -12,4 +190,96 @@ comparison, and the 35M and 650M points are ten-seed checks without size-specifi
 tuning.
 Whiskers are 95\% paired bootstrap intervals over the 396 Tm test sequences.}
 \label{fig:supp_transfer_controls}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{supp_figS2_shuffled_labels}
+\caption{Most of the benefit disappeared when the labels were shuffled.
+$\Delta$MAE relative to the Tm-only baseline of the same encoder setting for
+the FEP condition and for the same labels with the sequence-to-label
+correspondence permuted within each structure, with (a) a frozen and (b) a
+fine-tuned encoder; negative values mean lower Tm error. The shuffled condition
+keeps the number of labels, their distribution within each structure, the
+auxiliary loss, and every hyperparameter, and differs only in the pairing. With
+a frozen encoder the shuffled condition is indistinguishable from Tm-only,
+whereas with a fine-tuned encoder it retains part of the benefit, so the
+contribution attributable to having an auxiliary task at all depends on the
+encoder setting and the two are reported separately. Numerals give the point
+estimate. $n = 320$ labels per structure, 24-model ensembles, three shuffle
+seeds pooled; whiskers are 95\% paired bootstrap intervals over the 396 test
+sequences.}
+\label{fig:supp_shuffle}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{supp_figS3_label_noise}
+\caption{Tm accuracy degraded gradually as noise was added to the FEP labels.
+Tm test MAE against the standard deviation $\sigma$ of Gaussian noise added to
+the raw FEP $\Delta\Delta G$ before the label transform, with (a) a frozen and
+(b) a fine-tuned encoder. Filled squares and open circles mark the two encoder
+settings as in the main-text figures. The point at $\sigma = 0$ is the
+main-text FEP condition itself and is drawn to the left of an axis break
+because the remaining levels are on a logarithmic scale. Short horizontal marks
+show the three individual noise draws behind each point. The dashed line is the
+Tm-only baseline of the same encoder setting. Noise of 5 and 10
+kcal~mol$^{-1}$ exceeds the standard deviation of the raw labels themselves
+(4.685 kcal~mol$^{-1}$ for 1MEL, 4.371 for 4IDL), yet the labels still helped at
+$\sigma = 10$; at that level they retain a Pearson correlation of about 0.35
+with the unperturbed labels, whereas shuffling (Supplementary
+Fig.~\ref{fig:supp_shuffle}) removes the correspondence entirely. Frozen and
+fine-tuned encoders, $n = 320$ labels per structure, 24-model ensembles,
+hyperparameters fixed at the main-text FEP values; whiskers are 95\% paired
+bootstrap intervals against the Tm-only baseline, drawn about each condition's
+own MAE.}
+\label{fig:supp_label_noise}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\textwidth]{supp_figS4_resplit}
+\caption{The FEP benefit survived re-splitting the experimental Tm data.
+$\Delta$MAE between the FEP and Tm-only models trained on the same split, with
+(a) a frozen and (b) a fine-tuned encoder; negative values mean lower Tm error
+with FEP. The 171 training and validation sequences were redrawn at the same
+57:114 ratio under three seeds while the 396-sequence test set was held fixed.
+The top row is the split used throughout the main text, and the bottom row,
+below the rule, pools the three re-splits by averaging each test sequence's
+error over them. The point estimate is negative for every split and in both
+encoder settings. Absolute MAE is not comparable across splits, because each
+trains on different sequences; only the within-split difference shown here is.
+Hyperparameters were held at the values selected for the published split, so
+these splits vary the checkpoint selection and not the hyperparameter search.
+$n = 320$ labels per structure, 24-model ensembles; whiskers are 95\% paired
+bootstrap intervals over the 396 test sequences.}
+\label{fig:supp_resplit}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=0.78\textwidth]{supp_figS5_general_protein}
+\caption{General-protein data did not substitute for the computed nanobody
+labels. Change in Tm test MAE relative to the Tm-only baseline
+(7.27~$^{\circ}$C) when general-protein melting temperatures (Meltome Atlas,
+FLIP cross-species split) or the folding free energies of small domains
+(mega-scale cDNA-display proteolysis) were supplied as the auxiliary task;
+negative values would mean lower Tm error. Rows are grouped by the number of
+auxiliary labels per model, 320 being the budget of the heterogeneous nanobody
+MD panel of Fig.~2 of the main text. Both intervals at 320 contain zero, and
+raising the general data about thirtyfold produced no benefit either: the
+melting-temperature interval still contains zero, and the folding free energies
+became worse than the Tm-only baseline. Frozen
+encoder, data-design protocol (eight subsets $\times$ three seeds, fixed
+hyperparameters, no auxiliary holdout); whiskers are 95\% two-way bootstrap
+intervals over the eight subset replicates and the 396 test sequences.}
+\label{fig:supp_general_protein}
 \end{figure}

@@ -90,6 +90,22 @@ variants per structure. In the heterogeneous MD data set, each SAbDab structure
 was prepared separately, so a sequence solved in more than one structure, for
 example by different experiments or groups, could appear in more than one sample.
 
+We chose 1MEL and 4IDL as the two scanned structures for the difference in
+their CDR3 conformation. Because each auxiliary label is computed on a fixed
+structure, the structural context is set before any simulation is run, and we
+wanted the two tables to sample different CDR3 geometries rather than two
+instances of the same one. In 1MEL the CDR3 loop folds back over the domain,
+whereas in 4IDL it projects away from the former VH--VL interface as an upright
+$\beta$-hairpin, a conformation that a DALI search reported to be uncommon among
+VHH domains \citep{Legler2013AntiCholeraVHH}. The two also differ in sequence,
+being 56\% identical over a global alignment, and in measured stability: the
+nanobody of 1MEL is cAb-Lys3, with a melting temperature of 62$^\circ$C
+\citep{Dumoulin2002SingleDomain}, while that of 4IDL is the anti-cholera-toxin
+domain A9, with an unusually low melting temperature of
+$319.9 \pm 1.6$~K ($46.8 \pm 1.6^\circ$C) \citep{Legler2013AntiCholeraVHH}. The
+two therefore bracket a wide part of the range of nanobody thermal stability,
+which was a second reason to use both rather than either alone.
+
 The 1MEL and 4IDL data sets were treated as separate tasks because they scan
 two different base sequences, whose label ranges can also differ. Models used
 either a separate output head for each structure or a single shared head, as
@@ -331,6 +347,16 @@ variation across both the random label subset and the test set; panel (c) report
 $\Delta$MAE against each regime's own Tm-only model. All reported intervals are
 nominal 95\% bootstrap intervals and are not corrected for the number of computed
 labels compared.
+For the locality check, full-length identity was computed by global
+Needleman--Wunsch alignment of each test sequence against the 1MEL and 4IDL
+wild-type sequences, scoring a match $+1$, a mismatch $-1$, and each gap position
+$-1$, and taking identity as the fraction of identical columns among all aligned
+columns, including terminal gaps; the higher of the two values was used. The
+per-sequence improvement was the absolute error of the Tm-only model minus that
+of the FEP model for the same sequence, using the ensemble predictions of
+Fig.~\ref{fig:physical_observable}; the interval on Spearman $\rho$ was obtained
+by resampling the 396 test sequences with replacement 10,000 times with the same
+seed.
 The released workflow starts from the processed label data sets and reproduces
 model training, evaluation, and figure generation; it does not repeat the
 underlying FEP, MD, Rosetta, or FoldX calculations.

@@ -37,9 +37,77 @@ from transformers import AutoTokenizer
 # ---- Constants ----
 REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
 MODEL_NAME = os.environ.get("BASE_MODEL_NAME", "facebook/esm2_t6_8M_UR50D")
-MAX_LENGTH = 160
+
+# Token budget per sequence, special tokens included. 160 covers a nanobody with
+# room to spare and is what every Fig. 2 and Fig. 3 condition was run at, so it
+# stays the default and those conditions must never be rerun at another value.
+# E5's general-protein Tm data needs a larger budget, hence the override; ESM-2's
+# max_position_embeddings is 1026, so 1024 is the ceiling.
+#
+# Raising it does NOT change what the encoder outputs. Pooling takes the CLS token
+# and attention_mask is passed to the encoder, so padding positions are excluded
+# and a sequence embeds identically at any budget that fits it. It does cost time:
+# training tokenises with padding='max_length', so every row is padded to this
+# length whether it needs it or not.
+def _resolve_max_length() -> int:
+    raw = os.environ.get("MAX_LENGTH")
+    if raw is None:
+        return 160
+    try:
+        value = int(raw)
+    except ValueError:
+        raise SystemExit(f"MAX_LENGTH must be an integer, got {raw!r}")
+    if not 2 < value <= 1024:
+        raise SystemExit(f"MAX_LENGTH must be in (2, 1024]; ESM-2 allows 1024 tokens "
+                         f"including the two special tokens, got {value}")
+    return value
+
+
+MAX_LENGTH = _resolve_max_length()
 
 SOURCE_LABEL_MANIFEST = os.path.join(REPO_ROOT, "data", "source_labels", "MANIFEST.tsv")
+
+# Optional second manifest, off unless the environment points at one. It exists so
+# label sets that are NOT part of the current manuscript -- the revision round's
+# noise and shuffle controls, for instance -- can be trained without being written
+# into MANIFEST.tsv, where used_in_current_manuscript=yes is what marks a source
+# active and therefore means what it says. Rows from the extra manifest are
+# activated regardless of that column; everything else about them is validated the
+# same way. Unset, nothing changes.
+EXTRA_SOURCE_LABEL_MANIFEST = os.environ.get("EXTRA_SOURCE_LABEL_MANIFEST")
+
+# ---- Tm split files ----
+# The experimental Tm splits normally come from data/nbbench/{train,val,test}.csv in
+# the low-data reassignment documented in CLAUDE.md. The 57-example training set and
+# the 114-example selection set can be pointed at derived files, which is what the
+# revision round's resplit robustness check (E4) needs: it redraws 57:114 out of the
+# same 171 sequences under three seeds without touching the tracked csv files.
+#
+# The 396-example test split is deliberately NOT overridable. It is the final
+# evaluation set and holding it fixed is what makes the resplits comparable, so
+# there is no environment variable that can move it.
+NBBENCH_DIR = os.path.join(REPO_ROOT, "data", "nbbench")
+
+
+def _tm_split_override(env_var: str, default_name: str) -> str:
+    path = os.environ.get(env_var)
+    if not path:
+        return os.path.join(NBBENCH_DIR, default_name)
+    if not os.path.isabs(path):
+        path = os.path.join(REPO_ROOT, path)
+    if not os.path.exists(path):
+        raise FileNotFoundError(f"{env_var} points at a missing file: {path}")
+    return path
+
+
+TM_TRAIN_CSV = _tm_split_override("NBBENCH_TRAIN_CSV", "train.csv")
+TM_VAL_CSV = _tm_split_override("NBBENCH_VAL_CSV", "val.csv")
+TM_TEST_CSV = os.path.join(NBBENCH_DIR, "test.csv")
+
+
+def tm_split_csv(split: str) -> str:
+    """Path of one Tm split. 'test' is always the tracked 396-example file."""
+    return {"train": TM_TRAIN_CSV, "val": TM_VAL_CSV, "test": TM_TEST_CSV}[split]
 
 
 def load_ddg_paths_from_manifest(manifest_path: str = SOURCE_LABEL_MANIFEST) -> dict[str, list[tuple[int, str]]]:
@@ -60,10 +128,28 @@ def load_ddg_paths_from_manifest(manifest_path: str = SOURCE_LABEL_MANIFEST) -> 
         missing_str = ", ".join(sorted(missing))
         raise ValueError(f"Source-label manifest is missing required columns: {missing_str}")
 
+    is_ddg = manifest["prepare_argument"].astype(str).str.startswith("--ddg-source ")
     current = manifest[
-        manifest["used_in_current_manuscript"].astype(str).str.lower().eq("yes")
-        & manifest["prepare_argument"].astype(str).str.startswith("--ddg-source ")
+        manifest["used_in_current_manuscript"].astype(str).str.lower().eq("yes") & is_ddg
     ].copy()
+
+    if EXTRA_SOURCE_LABEL_MANIFEST:
+        extra_path = EXTRA_SOURCE_LABEL_MANIFEST
+        if not os.path.isabs(extra_path):
+            extra_path = os.path.join(REPO_ROOT, extra_path)
+        if not os.path.exists(extra_path):
+            raise FileNotFoundError(f"EXTRA_SOURCE_LABEL_MANIFEST points nowhere: {extra_path}")
+        extra = pd.read_csv(extra_path, sep="\t")
+        missing_extra = required.difference(extra.columns)
+        if missing_extra:
+            raise ValueError("Extra source-label manifest is missing required columns: "
+                             + ", ".join(sorted(missing_extra)))
+        extra = extra[extra["prepare_argument"].astype(str).str.startswith("--ddg-source ")].copy()
+        clash = set(extra["prepare_argument"]).intersection(current["prepare_argument"])
+        if clash:
+            raise ValueError("Extra manifest redefines active source keys: "
+                             + ", ".join(sorted(clash)))
+        current = pd.concat([current, extra], ignore_index=True)
 
     # task_id per structure (1MEL->task 1, 4IDL->task 2), kept fixed so multi-task
     # head assignment is stable. A source may provide one or both structures; a
@@ -157,8 +243,7 @@ def set_seed(seed: int):
 
 def get_tm_scaler():
     """Fit scaler on NbBench train labels (°C -> [0,1])."""
-    train_csv = os.path.join(REPO_ROOT, "data", "nbbench", "train.csv")
-    train_vals = pd.read_csv(train_csv)["label"].values.reshape(-1, 1)
+    train_vals = pd.read_csv(TM_TRAIN_CSV)["label"].values.reshape(-1, 1)
     scaler = make_pipeline(RobustScaler(), MinMaxScaler(feature_range=(0, 1)))
     scaler.fit(train_vals)
     return scaler
@@ -173,8 +258,8 @@ def load_and_prepare_datasets(seed: int, n_ddg: int | None = None, ddg_source: s
     n_tm: if set, subsample the experimental Tm (task_id=0) training set to this many
     sequences (reference axis for marginal-rate-of-substitution; val/test untouched).
     """
-    train_csv = os.path.join(REPO_ROOT, "data", "nbbench", "train.csv")
-    val_csv = os.path.join(REPO_ROOT, "data", "nbbench", "val.csv")
+    train_csv = TM_TRAIN_CSV
+    val_csv = TM_VAL_CSV
 
     df_train = pd.read_csv(train_csv)
     df_val = pd.read_csv(val_csv)
@@ -291,7 +376,7 @@ def evaluate_runs(model_dir: str, n_runs: int, device: torch.device, split: str 
     # for final reporting after the search decision is fixed.
     if split not in {"val", "test"}:
         raise ValueError(f"Unknown eval split: {split}")
-    split_csv = os.path.join(REPO_ROOT, "data", "nbbench", f"{split}.csv")
+    split_csv = tm_split_csv(split)
     df = pd.read_csv(split_csv)
     sequences = df["text"].tolist()
     labels = np.array(df["label"].tolist())  # °C
@@ -747,7 +832,17 @@ def main():
                  "MODEL_ARCH", "DDG_HEAD_MODE", "DDG_CONTEXT_DIM", "DETACH_AUX_ENCODER",
                  "LEARNING_RATE", "ENCODER_LR", "WEIGHT_DECAY", "DROPOUT_RATE",
                  "BATCH_SIZE", "WARMUP_STEPS", "NUM_TRAIN_EPOCHS",
-                 "EARLY_STOPPING_PATIENCE"]},
+                 "EARLY_STOPPING_PATIENCE", "EXTRA_SOURCE_LABEL_MANIFEST",
+                 "NBBENCH_TRAIN_CSV", "NBBENCH_VAL_CSV", "MAX_LENGTH"]},
+        # Resolved, not just the override: a reader should not have to know the
+        # default to tell which token budget produced a result.
+        "max_length": MAX_LENGTH,
+        # Which Tm splits this run actually used, resolved. Default runs record the
+        # tracked files; an E4 resplit records its derived train/val pair. The test
+        # path is here too so a reader can confirm it never moved.
+        "tm_splits": {"train": os.path.relpath(TM_TRAIN_CSV, REPO_ROOT),
+                      "val": os.path.relpath(TM_VAL_CSV, REPO_ROOT),
+                      "test": os.path.relpath(TM_TEST_CSV, REPO_ROOT)},
         "resolved_encoder_mode": _resolve_em(),
         "hparams": {k: v for k, v in train_hparams.items()},
         "scaling": [

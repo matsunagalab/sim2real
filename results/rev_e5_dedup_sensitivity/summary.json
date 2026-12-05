@@ -1,0 +1,434 @@
+{
+  "experiment": "E5 sensitivity check (deduplicated data (i))",
+  "encoder_mode": "frozen",
+  "provenance": {
+    "git_commit": "f6f2be6",
+    "encoder_mode": "frozen",
+    "protocol": "Fig. 2 data-design protocol, both arms; hp from run_design_comparison.SHARED_HP",
+    "hyperparameters": "MODEL_ARCH=shared, DDG_HEAD_MODE=separate, LEARNING_RATE=0.001, WEIGHT_DECAY=0.02, DROPOUT_RATE=0.05",
+    "replicates": "8 nested-prefix subsets \u00d7 3 model seeds = 24 fits per point",
+    "bootstrap": "10,000 resamples, seeded, percentile CI (2.5, 97.5)",
+    "evaluation_split": "data/nbbench/test.csv, 396 sequences",
+    "tm_splits": "the manuscript's tracked splits, unmodified: train 57 (sha256 89bee7aa23e8dce5), val 114 (sha256 94898ee2c88da220), test 396 (sha256 7cdf6ef0bb12b05d)",
+    "max_length": "1024 for both arms",
+    "label_scaler": "the original training-side scaler is reused, not refit, so singleton sequences keep bit-identical labels and the only change in the run is the collapsed duplicates",
+    "published_run": "results/rev_e5_general_protein/ (plot/rev_e5_general_protein.py)",
+    "builder": "scripts/build_rev_e5_dedup_labels.py"
+  },
+  "pools": {
+    "published": {
+      "file": "meltome_mixed_train.csv",
+      "n_rows": 22218,
+      "sha256_16": "bb5d51ae27e9830b"
+    },
+    "deduplicated": {
+      "file": "meltome_mixed_train_dedup.csv",
+      "n_rows": 18199,
+      "sha256_16": "6d70201d32f4a8bc"
+    },
+    "n_sequences_averaged": 2403,
+    "n_rows_collapsed": 6422,
+    "max_measurements_per_sequence": 11,
+    "within_sequence_tm_sd_median_c": 2.401,
+    "pool_tm_sd_c": 10.802,
+    "singleton_label_drift": 7.771561172376096e-16,
+    "scaler": "the original training-side scaler is reused, not refit, so singleton sequences keep bit-identical labels and the only change in the run is the collapsed duplicates"
+  },
+  "runs": {
+    "rev_e5_p2_meltome_aux_n20_frozen": {
+      "pool": "data/source_labels/rev_e5/meltome_mixed_train.csv",
+      "pool_rows": 22218,
+      "mae_mean": 7.366355502263994
+    },
+    "rev_e5_p2_meltome_aux_n80_frozen": {
+      "pool": "data/source_labels/rev_e5/meltome_mixed_train.csv",
+      "pool_rows": 22218,
+      "mae_mean": 7.3079715408582295
+    },
+    "rev_e5_p2_meltome_aux_n160_frozen": {
+      "pool": "data/source_labels/rev_e5/meltome_mixed_train.csv",
+      "pool_rows": 22218,
+      "mae_mean": 7.288744090071619
+    },
+    "rev_e5_p2_meltome_aux_n320_frozen": {
+      "pool": "data/source_labels/rev_e5/meltome_mixed_train.csv",
+      "pool_rows": 22218,
+      "mae_mean": 7.309724082458063
+    },
+    "rev_e5_p2_meltome_aux_n640_frozen": {
+      "pool": "data/source_labels/rev_e5/meltome_mixed_train.csv",
+      "pool_rows": 22218,
+      "mae_mean": 7.248290341715652
+    },
+    "rev_e5_p2_meltome_aux_n2000_frozen": {
+      "pool": "data/source_labels/rev_e5/meltome_mixed_train.csv",
+      "pool_rows": 22218,
+      "mae_mean": 7.273581024308148
+    },
+    "rev_e5_p2_meltome_aux_n10000_frozen": {
+      "pool": "data/source_labels/rev_e5/meltome_mixed_train.csv",
+      "pool_rows": 22218,
+      "mae_mean": 7.326192655699425
+    },
+    "rev_e5_p2dedup_meltome_aux_n20_frozen": {
+      "pool": "data/source_labels/rev_e5/meltome_mixed_train_dedup.csv",
+      "pool_rows": 18199,
+      "mae_mean": 7.34005687082214
+    },
+    "rev_e5_p2dedup_meltome_aux_n80_frozen": {
+      "pool": "data/source_labels/rev_e5/meltome_mixed_train_dedup.csv",
+      "pool_rows": 18199,
+      "mae_mean": 7.342608637772072
+    },
+    "rev_e5_p2dedup_meltome_aux_n160_frozen": {
+      "pool": "data/source_labels/rev_e5/meltome_mixed_train_dedup.csv",
+      "pool_rows": 18199,
+      "mae_mean": 7.2837817218272445
+    },
+    "rev_e5_p2dedup_meltome_aux_n320_frozen": {
+      "pool": "data/source_labels/rev_e5/meltome_mixed_train_dedup.csv",
+      "pool_rows": 18199,
+      "mae_mean": 7.276328332991913
+    },
+    "rev_e5_p2dedup_meltome_aux_n640_frozen": {
+      "pool": "data/source_labels/rev_e5/meltome_mixed_train_dedup.csv",
+      "pool_rows": 18199,
+      "mae_mean": 7.251868608554048
+    },
+    "rev_e5_p2dedup_meltome_aux_n2000_frozen": {
+      "pool": "data/source_labels/rev_e5/meltome_mixed_train_dedup.csv",
+      "pool_rows": 18199,
+      "mae_mean": 7.253930034345961
+    },
+    "rev_e5_p2dedup_meltome_aux_n10000_frozen": {
+      "pool": "data/source_labels/rev_e5/meltome_mixed_train_dedup.csv",
+      "pool_rows": 18199,
+      "mae_mean": 7.385068180412896
+    }
+  },
+  "pool_overlap": {
+    "n_unique_sequences": 18199,
+    "overlap_with_train": 0,
+    "overlap_with_val": 0,
+    "overlap_with_test": 0
+  },
+  "tmonly_fig2": {
+    "mae": 7.274106026245511,
+    "ci": [
+      6.7421983430188925,
+      7.805415010197728
+    ]
+  },
+  "by_pool": [
+    {
+      "pool": "Published pool (22,218 measurements)",
+      "arm": "p2_meltome_aux",
+      "n": 20,
+      "mae": 7.366355502263995,
+      "mae_ci": [
+        6.831959168642743,
+        7.8996082904870315
+      ],
+      "dmae_vs_tmonly": 0.09224947601848399,
+      "dmae_ci": [
+        -0.012488735808777048,
+        0.19989132133416784
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "pool": "Published pool (22,218 measurements)",
+      "arm": "p2_meltome_aux",
+      "n": 80,
+      "mae": 7.3079715408582295,
+      "mae_ci": [
+        6.7760998755282085,
+        7.840959634425032
+      ],
+      "dmae_vs_tmonly": 0.03386551461271825,
+      "dmae_ci": [
+        -0.049000078845842454,
+        0.11240418502627521
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "pool": "Published pool (22,218 measurements)",
+      "arm": "p2_meltome_aux",
+      "n": 160,
+      "mae": 7.288744090071619,
+      "mae_ci": [
+        6.755492052118039,
+        7.813537957945367
+      ],
+      "dmae_vs_tmonly": 0.014638063826107661,
+      "dmae_ci": [
+        -0.06515360797613953,
+        0.09510390958358929
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "pool": "Published pool (22,218 measurements)",
+      "arm": "p2_meltome_aux",
+      "n": 320,
+      "mae": 7.309724082458064,
+      "mae_ci": [
+        6.787337307408518,
+        7.851966279933733
+      ],
+      "dmae_vs_tmonly": 0.03561805621255232,
+      "dmae_ci": [
+        -0.07291964364399202,
+        0.17817023943160878
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "pool": "Published pool (22,218 measurements)",
+      "arm": "p2_meltome_aux",
+      "n": 640,
+      "mae": 7.248290341715652,
+      "mae_ci": [
+        6.727534409276616,
+        7.781791843403755
+      ],
+      "dmae_vs_tmonly": -0.025815684529859162,
+      "dmae_ci": [
+        -0.12081999249916954,
+        0.06756669655301395
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "pool": "Published pool (22,218 measurements)",
+      "arm": "p2_meltome_aux",
+      "n": 2000,
+      "mae": 7.273581024308148,
+      "mae_ci": [
+        6.756158659965223,
+        7.805520838440692
+      ],
+      "dmae_vs_tmonly": -0.0005250019373637116,
+      "dmae_ci": [
+        -0.1230938716671645,
+        0.1269519819288658
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "pool": "Published pool (22,218 measurements)",
+      "arm": "p2_meltome_aux",
+      "n": 10000,
+      "mae": 7.326192655699425,
+      "mae_ci": [
+        6.7798424041876855,
+        7.876211430046359
+      ],
+      "dmae_vs_tmonly": 0.05208662945391396,
+      "dmae_ci": [
+        -0.13133561324284,
+        0.23716818623582647
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "pool": "Deduplicated pool (18,199 sequences)",
+      "arm": "p2dedup_meltome_aux",
+      "n": 20,
+      "mae": 7.34005687082214,
+      "mae_ci": [
+        6.805599350539228,
+        7.885856301559217
+      ],
+      "dmae_vs_tmonly": 0.06595084457662903,
+      "dmae_ci": [
+        -0.027641160362929185,
+        0.16459085065455817
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "pool": "Deduplicated pool (18,199 sequences)",
+      "arm": "p2dedup_meltome_aux",
+      "n": 80,
+      "mae": 7.342608637772072,
+      "mae_ci": [
+        6.825046675847931,
+        7.875395452589748
+      ],
+      "dmae_vs_tmonly": 0.06850261152656056,
+      "dmae_ci": [
+        -0.010941475862305072,
+        0.13855201465044595
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "pool": "Deduplicated pool (18,199 sequences)",
+      "arm": "p2dedup_meltome_aux",
+      "n": 160,
+      "mae": 7.2837817218272445,
+      "mae_ci": [
+        6.759460367768315,
+        7.823560332934565
+      ],
+      "dmae_vs_tmonly": 0.009675695581733201,
+      "dmae_ci": [
+        -0.07020535797221397,
+        0.08814028892878038
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "pool": "Deduplicated pool (18,199 sequences)",
+      "arm": "p2dedup_meltome_aux",
+      "n": 320,
+      "mae": 7.2763283329919135,
+      "mae_ci": [
+        6.739021452975813,
+        7.814811624122108
+      ],
+      "dmae_vs_tmonly": 0.002222306746402225,
+      "dmae_ci": [
+        -0.09615237314832467,
+        0.10777591455384157
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "pool": "Deduplicated pool (18,199 sequences)",
+      "arm": "p2dedup_meltome_aux",
+      "n": 640,
+      "mae": 7.251868608554049,
+      "mae_ci": [
+        6.728853263395908,
+        7.7918398680368535
+      ],
+      "dmae_vs_tmonly": -0.02223741769146237,
+      "dmae_ci": [
+        -0.11713841186963692,
+        0.07662033035935287
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "pool": "Deduplicated pool (18,199 sequences)",
+      "arm": "p2dedup_meltome_aux",
+      "n": 2000,
+      "mae": 7.25393003434596,
+      "mae_ci": [
+        6.721727249585955,
+        7.793812791495328
+      ],
+      "dmae_vs_tmonly": -0.020175991899550993,
+      "dmae_ci": [
+        -0.13609122944973578,
+        0.10126639392193997
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    },
+    {
+      "pool": "Deduplicated pool (18,199 sequences)",
+      "arm": "p2dedup_meltome_aux",
+      "n": 10000,
+      "mae": 7.385068180412896,
+      "mae_ci": [
+        6.851345902368361,
+        7.945886891999552
+      ],
+      "dmae_vs_tmonly": 0.11096215416738442,
+      "dmae_ci": [
+        -0.10083848226243447,
+        0.33143898472717653
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8 subsets \u00d7 396 proteins)"
+    }
+  ],
+  "dedup_minus_published": [
+    {
+      "n": 20,
+      "dmae": -0.02629863144185496,
+      "ci": [
+        -0.08598178446910777,
+        0.035195681226102005
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8+8 subsets, 396 shared proteins)"
+    },
+    {
+      "n": 80,
+      "dmae": 0.034637096913842313,
+      "ci": [
+        -0.023460073850720194,
+        0.10215842100838038
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8+8 subsets, 396 shared proteins)"
+    },
+    {
+      "n": 160,
+      "dmae": -0.00496236824437446,
+      "ci": [
+        -0.06360001802196616,
+        0.053279345757116764
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8+8 subsets, 396 shared proteins)"
+    },
+    {
+      "n": 320,
+      "dmae": -0.03339574946615009,
+      "ci": [
+        -0.14284540764137407,
+        0.0569598904538224
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8+8 subsets, 396 shared proteins)"
+    },
+    {
+      "n": 640,
+      "dmae": 0.003578266838396793,
+      "ci": [
+        -0.04132137531819986,
+        0.052736187178039455
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8+8 subsets, 396 shared proteins)"
+    },
+    {
+      "n": 2000,
+      "dmae": -0.019650989962187282,
+      "ci": [
+        -0.06584213190456537,
+        0.025779310026907386
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8+8 subsets, 396 shared proteins)"
+    },
+    {
+      "n": 10000,
+      "dmae": 0.05887552471347046,
+      "ci": [
+        -0.04065841083069133,
+        0.15809245333422758
+      ],
+      "verdict": "ns",
+      "interval": "two-way bootstrap (8+8 subsets, 396 shared proteins)"
+    }
+  ]
+}

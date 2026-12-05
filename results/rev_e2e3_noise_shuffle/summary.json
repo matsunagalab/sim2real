@@ -1,0 +1,210 @@
+{
+  "experiments": "E2 (reviewer 1 (iv) item 3) and E3 (reviewer 1 (vi), reviewer 2 item 3)",
+  "git_commit": "f6f2be6",
+  "encoder": "frozen",
+  "n_per_structure": 320,
+  "ensemble": "24 models",
+  "hyperparameters": "FEP selected values, fixed across every condition {\"learning_rate\": 0.001, \"encoder_lr\": 0.0001, \"weight_decay\": 0.02, \"dropout_rate\": 0.05, \"model_arch\": \"shared\", \"ddg_head_mode\": \"separate\", \"num_train_epochs\": 400, \"batch_size\": 16, \"early_stopping_patience\": 15, \"mtl_weight_mode\": \"uncertainty\"}",
+  "sigma_levels": [
+    1,
+    2,
+    3,
+    5,
+    10,
+    "0 = tracked results/fig3_FEP_frozen"
+  ],
+  "settings_control": "results/rev_e3_tmonly_fephp_frozen: Tm-only, no auxiliary task, under FEP's hyperparameters; a control for the settings difference between the arms, not a replacement for results/n24_tm_frozen_shared",
+  "replicates": "3 noise seeds per sigma, 3 shuffle seeds",
+  "noise_application": "N(0, sigma) on the raw ddG in kcal/mol, transform re-fit on the full 435/409 rows, then subset to the Fig. 3 421/389 variants",
+  "shuffle": "sequence-label pairing permuted within each structure; distribution preserved",
+  "bootstrap": "10000 resamples, percentiles 2.5/97.5, seed 42, paired",
+  "evaluation_split": "data/nbbench/test.csv, 396 held-out examples",
+  "label_tables": "data/source_labels/rev_e2e3/, registered in MANIFEST_rev.tsv",
+  "baseline_mae": 7.2722,
+  "conditions": {
+    "sigma0": {
+      "sigma": 0,
+      "mae": 7.0275,
+      "per_seed_mae": [
+        7.0275
+      ],
+      "delta_mae": -0.2447,
+      "delta_ci": [
+        -0.4504,
+        -0.0362
+      ],
+      "verdict": "helps"
+    },
+    "sigma1": {
+      "sigma": 1,
+      "mae": 7.0356,
+      "per_seed_mae": [
+        7.0225,
+        7.0194,
+        7.065
+      ],
+      "delta_mae": -0.2365,
+      "delta_ci": [
+        -0.4201,
+        -0.0484
+      ],
+      "verdict": "helps"
+    },
+    "sigma2": {
+      "sigma": 2,
+      "mae": 7.0097,
+      "per_seed_mae": [
+        6.98,
+        6.9863,
+        7.0626
+      ],
+      "delta_mae": -0.2625,
+      "delta_ci": [
+        -0.4465,
+        -0.0765
+      ],
+      "verdict": "helps"
+    },
+    "sigma3": {
+      "sigma": 3,
+      "mae": 7.0686,
+      "per_seed_mae": [
+        7.0608,
+        7.1032,
+        7.0416
+      ],
+      "delta_mae": -0.2036,
+      "delta_ci": [
+        -0.3796,
+        -0.0252
+      ],
+      "verdict": "helps"
+    },
+    "sigma5": {
+      "sigma": 5,
+      "mae": 7.076,
+      "per_seed_mae": [
+        7.0268,
+        7.0818,
+        7.1193
+      ],
+      "delta_mae": -0.1962,
+      "delta_ci": [
+        -0.3283,
+        -0.0618
+      ],
+      "verdict": "helps"
+    },
+    "sigma10": {
+      "sigma": 10,
+      "mae": 7.1405,
+      "per_seed_mae": [
+        7.206,
+        7.0914,
+        7.1242
+      ],
+      "delta_mae": -0.1317,
+      "delta_ci": [
+        -0.2482,
+        -0.0147
+      ],
+      "verdict": "helps"
+    },
+    "shuffle": {
+      "sigma": null,
+      "mae": 7.2283,
+      "per_seed_mae": [
+        7.2094,
+        7.2444,
+        7.2311
+      ],
+      "delta_mae": -0.0439,
+      "delta_ci": [
+        -0.1195,
+        0.0321
+      ],
+      "verdict": "ns"
+    }
+  },
+  "tmonly_fephp": {
+    "mae": 7.2798,
+    "delta_mae": 0.0076,
+    "delta_ci": [
+      -0.0151,
+      0.0307
+    ],
+    "verdict": "ns"
+  },
+  "decomposition": [
+    {
+      "step": "settings (Tm-only at FEP's hyperparameters \u2212 Tm-only)",
+      "delta_mae": 0.0076,
+      "delta_ci": [
+        -0.0151,
+        0.0307
+      ],
+      "verdict": "ns"
+    },
+    {
+      "step": "auxiliary task present (shuffled labels \u2212 Tm-only at FEP's HP)",
+      "delta_mae": -0.0515,
+      "delta_ci": [
+        -0.1119,
+        0.01
+      ],
+      "verdict": "ns"
+    },
+    {
+      "step": "label content (FEP \u2212 shuffled labels)",
+      "delta_mae": -0.2008,
+      "delta_ci": [
+        -0.421,
+        0.0181
+      ],
+      "verdict": "ns"
+    },
+    {
+      "step": "total (FEP \u2212 Tm-only)",
+      "delta_mae": -0.2447,
+      "delta_ci": [
+        -0.4504,
+        -0.0362
+      ],
+      "verdict": "helps"
+    }
+  ],
+  "fep_vs_shuffle": {
+    "1": {
+      "delta_mae": -0.182,
+      "ci": [
+        -0.3815,
+        0.0177
+      ],
+      "verdict": "ns"
+    },
+    "2": {
+      "delta_mae": -0.2169,
+      "ci": [
+        -0.452,
+        0.018
+      ],
+      "verdict": "ns"
+    },
+    "3": {
+      "delta_mae": -0.2036,
+      "ci": [
+        -0.4295,
+        0.0198
+      ],
+      "verdict": "ns"
+    },
+    "pooled": {
+      "delta_mae": -0.2008,
+      "ci": [
+        -0.421,
+        0.0181
+      ],
+      "verdict": "ns"
+    }
+  }
+}

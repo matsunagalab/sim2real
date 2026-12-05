@@ -1,0 +1,87 @@
+{
+  "experiment": "E8 (reviewer 1 (vi), discussion): improvement vs sequence identity",
+  "git_commit": "ea3e19a",
+  "training_run": "none; re-reads tracked per-sequence absolute errors",
+  "scope": "full-length identity only; framework/CDR split dropped 2026-11-07",
+  "improvement_definition": "abs_err(Tm-only) - abs_err(FEP) at n=320; positive = FEP helped",
+  "identity_definition": "global Needleman-Wunsch, match +1 / mismatch -1 / linear gap -1; identity_alignment = identical / aligned columns incl. terminal gaps (used in the figure); identity_shorter = identical / shorter sequence length (also in the CSV)",
+  "wild_type_source": "per-position majority over data/md/study_qvalue_fep400k_<sc>.csv, verified: every mutant and every Fig. 3 variant differs at exactly one position",
+  "wild_type_1mel": "VQLQASGGGSVQAGGSLRLSCAASGYTIGPYCMGWFRQAPGKEREGVAAINMGGGITYYADSVKGRFTISQDNAKNTVYLLMNSLEPEDTAIYYCAADSTIYASYYECGHGLSTGGYGYDSWGQGTQVTVSS",
+  "wild_type_4idl": "KVQLQQSGGGAVQTGGSLKLTCLASGNTASIRAMGWYRRAPGKQREWVASLTTTGTADYGDFVKGRFTISRDNANNAATLQMDSLKPEDTAVYYCNADGRRFDGARWREYESWGQGTQVTISS",
+  "bootstrap": "10000 resamples over test sequences, percentiles 2.5/97.5, seed 42",
+  "evaluation_split": "data/nbbench/test.csv, 396 held-out examples",
+  "sequence_overlap_check": {
+    "n_aux_sequences": 810,
+    "test_vs_aux": 0,
+    "train_vs_aux": 0,
+    "val_vs_aux": 0,
+    "test_vs_train": 0,
+    "test_vs_val": 0
+  },
+  "identity_range_percent": {
+    "1mel": [
+      54.48,
+      97.74,
+      64.68
+    ],
+    "4idl": [
+      48.06,
+      66.93,
+      58.98
+    ],
+    "max": [
+      54.48,
+      97.74,
+      64.75
+    ]
+  },
+  "identity_percentiles_max": {
+    "5": 58.3,
+    "25": 62.41,
+    "50": 64.75,
+    "75": 68.15,
+    "95": 72.15
+  },
+  "n_above_high_identity": 1,
+  "limitation": "90% of the test set lies between 58.3% and 72.2% identity, and only 1 sequence(s) exceed 80%. A flat correlation therefore shows the gain does not depend on identity within that band; it cannot test whether sequences very close to 1MEL or 4IDL behave differently, because the test set contains almost none.",
+  "results": {
+    "frozen": {
+      "rho": -0.05356,
+      "p": 0.28768,
+      "rho_lo": -0.15484,
+      "rho_hi": 0.04945,
+      "mean": 0.24471,
+      "mean_lo": 0.03619,
+      "mean_hi": 0.45044,
+      "n_improved": 220,
+      "rho_vs_1mel": -0.04022,
+      "rho_vs_4idl": -0.0708,
+      "rho_below_high_identity": {
+        "rho": -0.05176,
+        "p": 0.3048,
+        "rho_lo": -0.15337,
+        "rho_hi": 0.05045,
+        "n": 395
+      }
+    },
+    "hot": {
+      "rho": 0.04977,
+      "p": 0.32318,
+      "rho_lo": -0.05853,
+      "rho_hi": 0.15467,
+      "mean": 0.36817,
+      "mean_lo": 0.23544,
+      "mean_hi": 0.49794,
+      "n_improved": 237,
+      "rho_vs_1mel": 0.05112,
+      "rho_vs_4idl": -0.09561,
+      "rho_below_high_identity": {
+        "rho": 0.04464,
+        "p": 0.37624,
+        "rho_lo": -0.0647,
+        "rho_hi": 0.1509,
+        "n": 395
+      }
+    }
+  }
+}

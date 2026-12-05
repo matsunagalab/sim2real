@@ -1,0 +1,71 @@
+{
+  "data_i": {
+    "source_file": "data/external/meltome/mixed_split.csv",
+    "n_rows_upstream": 27951,
+    "max_aa_kept": 1022,
+    "n_dropped_too_long": 2902,
+    "frac_dropped": 0.1038,
+    "n_train": 22218,
+    "n_test": 2831,
+    "tm_c_train_median": 49.631,
+    "tm_c_train_min": 27.58,
+    "tm_c_train_max": 98.9,
+    "seq_len_median": 377,
+    "seq_len_max": 1022,
+    "seq_len_mean": 417.0,
+    "scaler": "RobustScaler + MinMaxScaler, fit on the data (i) training side only",
+    "note": "sequences longer than 1022 aa are dropped, not truncated; the label is the whole protein's Tm. Measured in lysates and cells, not on purified protein, and the Tm distribution sits about 17 C below the nanobodies'."
+  },
+  "data_ii": {
+    "source_file": "data/external/megascale/dataset3_train_0000.parquet",
+    "config": "dataset3 (wild-type dG < 4.75 kcal/mol)",
+    "n_rows_upstream": 607839,
+    "n_single_mutants": 389068,
+    "n_wt_domains": 412,
+    "n_wt_clusters": 130,
+    "ddG_ML_mean": -0.7581,
+    "ddG_ML_sd": 1.0186,
+    "ddG_ML_min": -5.721,
+    "ddG_ML_max": 4.0218,
+    "seq_len_min": 32,
+    "seq_len_max": 72,
+    "seq_len_median": 56,
+    "sign_convention": "ddG_ML > 0 is stabilizing upstream, verified against 2112 Stabilizing_mut=True rows; mapped to ddg_neg, so ddg = -ddG_ML matches this repository's destabilizing-positive ddg",
+    "scaler": "RobustScaler + Yeo-Johnson (standardised) + MinMaxScaler, fit on ddg_neg"
+  },
+  "files": {
+    "meltome_mixed_train.csv": {
+      "n_rows": 22218,
+      "sha256_16": "bb5d51ae27e9830b",
+      "columns": [
+        "seq",
+        "tm_c",
+        "tm_scaled01",
+        "seq_len"
+      ]
+    },
+    "meltome_mixed_test.csv": {
+      "n_rows": 2831,
+      "sha256_16": "1fc156e9a38ad352",
+      "columns": [
+        "seq",
+        "tm_c",
+        "tm_scaled01",
+        "seq_len"
+      ]
+    },
+    "megascale_single.csv": {
+      "n_rows": 389068,
+      "sha256_16": "f8b6d0d8e87ddb32",
+      "columns": [
+        "seq",
+        "ddg",
+        "ddg_neg",
+        "ddg_scaled01",
+        "wt_name",
+        "wt_cluster",
+        "mut_type"
+      ]
+    }
+  }
+}

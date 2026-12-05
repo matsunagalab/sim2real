@@ -1,0 +1,117 @@
+% Draft supplementary text for Reviewer 1 (v): general-protein auxiliary data.
+% Status: draft (2026-11-23). NOT yet inserted into paper/tex/sections/supplementary.tex,
+% and the figure has NOT been copied into paper/tex/figures/ (REVISE.md keeps
+% results/rev_* provisional until confirmed).
+%
+% Numbers: results/rev_e5_aux_only/results_table.md,
+%          results/rev_e5_dedup_sensitivity/results_table.md,
+%          data/source_labels/rev_e5/LABELS.json
+% Figure:  results/rev_e5_aux_only/rev_e5_fig_aux_only.pdf
+%          -> copy to paper/tex/figures/supp_fig_general_protein.pdf when adopted.
+%
+% Placement: paper/tex/sections/supplementary.tex. The file currently holds one
+% figure and no prose, so this adds the first "Supplementary Methods" section.
+% Suggested skeleton for the whole revision round:
+%
+%   \renewcommand{\thefigure}{S\arabic{figure}}
+%   \renewcommand{\thetable}{S\arabic{table}}
+%   \section*{Supplementary Methods}
+%     \subsection*{Encoder-size controls}            % existing Fig. S1
+%     \subsection*{General-protein auxiliary data}   % this file, Reviewer 1 (v)
+%     \subsection*{Label-noise injection}            % E2, Reviewer 1 (iv)
+%     \subsection*{Re-splitting of the experimental data}  % E4
+%     \subsection*{Convergence of the FEP labels}    % E10
+%   \section*{Supplementary Figures}
+%     ... figures in citation order ...
+%
+% Citation note: supplementary_main.tex compiles separately with its own
+% \bibliography{refs}, so references cited only here are numbered independently
+% of the main manuscript. refs.bib is shared, so \citep keys resolve in both.
+% Requires two new entries: the Meltome Atlas (Jarzab et al.) and FLIP
+% (Dallago et al.).
+
+% ---------------------------------------------------------------------------
+% Supplementary Methods subsection
+% ---------------------------------------------------------------------------
+
+\subsection*{General-protein auxiliary data}
+\label{supp:general_protein}
+
+To test whether broader protein stability data can take the place of the
+computed nanobody labels, we repeated the auxiliary-task comparison with two
+data sets that cover the protein universe rather than a single family. The
+nanobody Tm splits, the encoder, and the evaluation were unchanged.
+
+\paragraph{Data sets.}
+General-protein melting temperatures were taken from the Meltome Atlas
+\citep{Jarzab2020Meltome}, in the cross-species (``mixed'') split distributed
+with the FLIP benchmark \citep{Dallago2021FLIP}, which clusters sequences at
+20\% identity with MMseqs2 and divides the clusters 80/20. Of its 27{,}951
+entries we dropped the 2{,}902 (10.4\%) longer than 1{,}022 residues rather than
+truncating them, because the label is the melting temperature of the whole
+protein; 22{,}218 measurements, covering 18{,}199 distinct proteins, remained on
+the training side. Mutational folding stabilities were taken from the mega-scale
+cDNA-display proteolysis measurements of Tsuboyama et al.
+\citep{Tsuboyama2023MegaScale}, using the configuration restricted to wild-type
+domains with $\Delta G < 4.75$ kcal/mol, under which $\Delta\Delta G$ is
+estimable. We kept its 389{,}068 single-point mutants, whose sequences are
+32--72 residues long. Their sign convention is the opposite of ours, so we
+mapped the published $\Delta\Delta G_{\mathrm{ML}}$ onto our stabilizing-negative
+convention before any further processing.
+
+\paragraph{Label preparation.}
+Each auxiliary label set was scaled to $[0, 1]$ as elsewhere in this work. The
+mega-scale stabilities passed through the same chain as the computed
+$\Delta\Delta G$ labels (robust scaling, Yeo--Johnson transformation with
+standardization, then min--max scaling); the melting temperatures passed through
+the chain used for experimental Tm (robust scaling, then min--max scaling), fit
+on the general-protein training side alone. Because the Meltome sequences are
+much longer than a VHH domain, the token limit was raised from 160 to 1{,}024 for
+these conditions only. The encoder pools the leading token and receives an
+attention mask, so padding length does not alter its output and the results stay
+comparable with the rest of the study.
+
+\paragraph{Training and evaluation.}
+We followed the data-design protocol of Fig.~\ref{fig:data_design}: a frozen
+encoder, one auxiliary head weighted equally with the Tm head, hyperparameters
+fixed in advance rather than searched per condition, no auxiliary holdout, and
+eight nested-prefix subsets of the auxiliary pool combined with three model
+seeds, giving 24 fits per point. Each data set was run at 320 auxiliary labels
+per model, the budget of the heterogeneous nanobody MD panel, and at 10{,}000.
+Test error was measured on the same 396 nanobody sequences as every other
+condition, and intervals are 95\% two-way bootstrap intervals that resample both
+the eight subsets and the 396 test proteins
+(10{,}000 resamples). $\Delta$MAE is taken against the Tm-only baseline of this
+same protocol, 7.27~$^{\circ}$C.
+
+\paragraph{Repeated measurements.}
+The Meltome Atlas reports the same protein in more than one experiment, so its
+rows are measurements rather than sequences: the 22{,}218 training rows cover
+18{,}199 distinct proteins, and repeated sequences carry disagreeing melting
+temperatures (median within-sequence standard deviation 2.4~$^{\circ}$C). Since
+that noise acts in the direction of our conclusion, we repeated the whole series
+on a deduplicated pool in which repeats were averaged. Every budget remained
+indistinguishable from the Tm-only baseline, and the deduplicated and published
+pools were indistinguishable from one another (largest difference
+0.059~$^{\circ}$C, every interval containing zero).
+
+% ---------------------------------------------------------------------------
+% Supplementary Figure
+% ---------------------------------------------------------------------------
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{supp_fig_general_protein}
+\caption{General-protein stability data did not improve nanobody Tm prediction
+at either label budget. Change in test MAE relative to the Tm-only baseline
+(7.27~$^{\circ}$C) when general-protein melting temperatures (Meltome Atlas,
+FLIP cross-species split) or mega-scale mutational stabilities were supplied as
+the auxiliary task in place of the computed nanobody labels; negative values
+would mean lower Tm error. Rows are grouped by the number of auxiliary labels
+per model, 320 being the budget of the heterogeneous nanobody MD panel of
+Fig.~\ref{fig:data_design}. All four intervals contain zero, and raising the
+general data about thirtyfold did not change this. Frozen encoder; whiskers are
+95\% two-way bootstrap intervals over eight subset replicates and the 396 test
+sequences.}
+\label{fig:supp_general_protein}
+\end{figure}

@@ -1,0 +1,121 @@
+{
+  "experiment": "E4 (reviewer 2, item 2): robustness to the train/selection split",
+  "git_commit": "f6f2be6",
+  "encoder": "hot",
+  "n_per_structure": 320,
+  "ensemble": "24 models per condition",
+  "label_source": "FIG3_FEP (data/source_labels/fig3_matched/FEP_{1mel,4idl}.csv)",
+  "hyperparameters": "fixed across splits; FEP arm = the Fig. 3 FEP selected values, Tm-only arm = the Fig. 3 baseline's, both for this regime: {\"fep\": {\"learning_rate\": 0.0003, \"encoder_lr\": 3e-05, \"weight_decay\": 0.1, \"dropout_rate\": 0.15}, \"tmonly\": {\"learning_rate\": 0.0003, \"encoder_lr\": 5e-05, \"weight_decay\": 0.02, \"dropout_rate\": 0.3}}",
+  "resplits": "3 seeds, 57:114 redrawn from the 171 sequences of train.csv + val.csv",
+  "split_files": "data/nbbench/rev_e4_splits/split{1,2,3}/{train,val}.csv",
+  "split_generator": "numpy default_rng(seed).permutation, seeds 1-3 (scripts/build_rev_e4_splits.py)",
+  "test_split": "data/nbbench/test.csv, 396 examples, fixed and not overridable (prepare.py exposes NBBENCH_TRAIN_CSV / NBBENCH_VAL_CSV only)",
+  "checkpoint_selection": "the 114 selection sequences of that split, Tm task only (--selection-scope tm); no auxiliary holdout is consulted",
+  "bootstrap": "10000 resamples, percentiles 2.5/97.5, seed 42, paired",
+  "harness_note": "the split override applies to prepare.py (Fig. 3 protocol) only; scripts/run_design_comparison.py reads data/nbbench/*.csv directly",
+  "split_detail": "{\"split1\": {\"shared_with_original_train\": 22, \"train_label_mean\": 66.797, \"val_label_mean\": 67.259}, \"split2\": {\"shared_with_original_train\": 19, \"train_label_mean\": 67.894, \"val_label_mean\": 66.711}, \"split3\": {\"shared_with_original_train\": 18, \"train_label_mean\": 67.946, \"val_label_mean\": 66.685}}",
+  "rows": [
+    {
+      "split": "original (manuscript)",
+      "tmonly_mae": 6.7184,
+      "tmonly_ci": [
+        6.2227,
+        7.2265
+      ],
+      "fep_mae": 6.3503,
+      "fep_ci": [
+        5.851,
+        6.8614
+      ],
+      "delta_mae": -0.3682,
+      "delta_ci": [
+        -0.4979,
+        -0.2354
+      ],
+      "verdict": "FEP better"
+    },
+    {
+      "split": "resplit 1",
+      "tmonly_mae": 5.9629,
+      "tmonly_ci": [
+        5.4756,
+        6.4662
+      ],
+      "fep_mae": 5.797,
+      "fep_ci": [
+        5.3211,
+        6.2839
+      ],
+      "delta_mae": -0.1659,
+      "delta_ci": [
+        -0.3233,
+        -0.0065
+      ],
+      "verdict": "FEP better"
+    },
+    {
+      "split": "resplit 2",
+      "tmonly_mae": 5.9049,
+      "tmonly_ci": [
+        5.4158,
+        6.3957
+      ],
+      "fep_mae": 5.7438,
+      "fep_ci": [
+        5.2692,
+        6.2338
+      ],
+      "delta_mae": -0.1611,
+      "delta_ci": [
+        -0.2855,
+        -0.0358
+      ],
+      "verdict": "FEP better"
+    },
+    {
+      "split": "resplit 3",
+      "tmonly_mae": 6.1915,
+      "tmonly_ci": [
+        5.7119,
+        6.6871
+      ],
+      "fep_mae": 5.9161,
+      "fep_ci": [
+        5.4468,
+        6.4077
+      ],
+      "delta_mae": -0.2754,
+      "delta_ci": [
+        -0.3947,
+        -0.1537
+      ],
+      "verdict": "FEP better"
+    },
+    {
+      "split": "3 resplits pooled",
+      "tmonly_mae": 6.0198,
+      "tmonly_ci": [
+        5.5692,
+        6.4927
+      ],
+      "fep_mae": 5.819,
+      "fep_ci": [
+        5.3757,
+        6.2816
+      ],
+      "delta_mae": -0.2008,
+      "delta_ci": [
+        -0.3042,
+        -0.0958
+      ],
+      "verdict": "FEP better"
+    }
+  ],
+  "all_three_resplits_negative": true,
+  "resplit_delta_mean": -0.2008,
+  "resplit_delta_range": [
+    -0.2754,
+    -0.1611
+  ],
+  "original_split_delta": -0.3682
+}

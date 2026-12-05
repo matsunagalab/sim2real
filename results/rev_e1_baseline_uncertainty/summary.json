@@ -1,0 +1,41 @@
+{
+  "experiment": "E1 (reviewer 1 (iv), second item): baseline uncertainty",
+  "git_commit": "f6f2be6",
+  "training_run": "none; re-reads tracked per-sequence absolute errors",
+  "bootstrap": "10000 resamples, percentiles 2.5/97.5",
+  "seeds": {
+    "fig3_abs": 42,
+    "fig3_paired": 42,
+    "fig2_abs": 3000,
+    "fig2_paired": 1000,
+    "fig2_rep_paired": 2000,
+    "fig2_baseline_abs": 7000
+  },
+  "fig3_inputs": [
+    "results/n24_tm_frozen_shared/scaling.json",
+    "results/n24_tm_hot_shared/scaling.json",
+    "results/fig3_FEP_frozen/scaling.json",
+    "results/fig3_FEP_hot/scaling.json",
+    "results/fig3_MD_frozen/scaling.json",
+    "results/fig3_MD_hot/scaling.json",
+    "results/fig3_ROS_frozen/scaling.json",
+    "results/fig3_ROS_hot/scaling.json",
+    "results/fig3_FOLDX_frozen/scaling.json",
+    "results/fig3_FOLDX_hot/scaling.json",
+    "results/fig3_ROSESM_frozen/scaling.json",
+    "results/fig3_ROSESM_hot/scaling.json",
+    "results/fig3_ROSRND_frozen/scaling.json",
+    "results/fig3_ROSRND_hot/scaling.json"
+  ],
+  "fig2_inputs": [
+    "results/design_tmonly_frozen/design.json",
+    "results/design_tmonly_hot/design.json",
+    "results/design_aligned_scan_pool_frozen/design.json",
+    "results/design_aligned_scan_pool_hot/design.json",
+    "results/design_aligned_hetero_frozen/design.json",
+    "results/design_aligned_hetero_hot/design.json"
+  ],
+  "fig2_pool_check": "pool_dir absent from design_aligned_hetero_frozen, design_aligned_hetero_hot, design_aligned_scan_pool_frozen, design_aligned_scan_pool_hot, design_tmonly_frozen, design_tmonly_hot (predates recording); identified by aligned pool row counts 421+389 and 763",
+  "evaluation_split": "data/nbbench/test.csv, 396 held-out examples",
+  "encoder_regimes": "frozen and fine-tuned reported separately"
+}

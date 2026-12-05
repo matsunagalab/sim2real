@@ -1,0 +1,23 @@
+figure,panel,encoder,condition,n,value,ci_lo,ci_hi,quantity,interval_kind
+rev_e5_fig_r5c,a,frozen,Tm-only (Fig. 2 protocol),,7.2741,6.7422,7.8054,absolute MAE (°C),two-way bootstrap (8 subsets × 396 proteins)
+rev_e5_fig_r5c,a,frozen,"Published pool (22,218 measurements)",20,7.3664,6.8320,7.8996,absolute MAE (°C),two-way bootstrap (8 subsets × 396 proteins)
+rev_e5_fig_r5c,a,frozen,"Published pool (22,218 measurements)",80,7.3080,6.7761,7.8410,absolute MAE (°C),two-way bootstrap (8 subsets × 396 proteins)
+rev_e5_fig_r5c,a,frozen,"Published pool (22,218 measurements)",160,7.2887,6.7555,7.8135,absolute MAE (°C),two-way bootstrap (8 subsets × 396 proteins)
+rev_e5_fig_r5c,a,frozen,"Published pool (22,218 measurements)",320,7.3097,6.7873,7.8520,absolute MAE (°C),two-way bootstrap (8 subsets × 396 proteins)
+rev_e5_fig_r5c,a,frozen,"Published pool (22,218 measurements)",640,7.2483,6.7275,7.7818,absolute MAE (°C),two-way bootstrap (8 subsets × 396 proteins)
+rev_e5_fig_r5c,a,frozen,"Published pool (22,218 measurements)",2000,7.2736,6.7562,7.8055,absolute MAE (°C),two-way bootstrap (8 subsets × 396 proteins)
+rev_e5_fig_r5c,a,frozen,"Published pool (22,218 measurements)",10000,7.3262,6.7798,7.8762,absolute MAE (°C),two-way bootstrap (8 subsets × 396 proteins)
+rev_e5_fig_r5c,a,frozen,"Deduplicated pool (18,199 sequences)",20,7.3401,6.8056,7.8859,absolute MAE (°C),two-way bootstrap (8 subsets × 396 proteins)
+rev_e5_fig_r5c,a,frozen,"Deduplicated pool (18,199 sequences)",80,7.3426,6.8250,7.8754,absolute MAE (°C),two-way bootstrap (8 subsets × 396 proteins)
+rev_e5_fig_r5c,a,frozen,"Deduplicated pool (18,199 sequences)",160,7.2838,6.7595,7.8236,absolute MAE (°C),two-way bootstrap (8 subsets × 396 proteins)
+rev_e5_fig_r5c,a,frozen,"Deduplicated pool (18,199 sequences)",320,7.2763,6.7390,7.8148,absolute MAE (°C),two-way bootstrap (8 subsets × 396 proteins)
+rev_e5_fig_r5c,a,frozen,"Deduplicated pool (18,199 sequences)",640,7.2519,6.7289,7.7918,absolute MAE (°C),two-way bootstrap (8 subsets × 396 proteins)
+rev_e5_fig_r5c,a,frozen,"Deduplicated pool (18,199 sequences)",2000,7.2539,6.7217,7.7938,absolute MAE (°C),two-way bootstrap (8 subsets × 396 proteins)
+rev_e5_fig_r5c,a,frozen,"Deduplicated pool (18,199 sequences)",10000,7.3851,6.8513,7.9459,absolute MAE (°C),two-way bootstrap (8 subsets × 396 proteins)
+rev_e5_fig_r5c,b,frozen,Deduplicated − published pool,20,-0.0263,-0.0860,0.0352,"ΔMAE, deduplicated − published (°C)","two-way bootstrap (8+8 subsets, 396 shared proteins)"
+rev_e5_fig_r5c,b,frozen,Deduplicated − published pool,80,0.0346,-0.0235,0.1022,"ΔMAE, deduplicated − published (°C)","two-way bootstrap (8+8 subsets, 396 shared proteins)"
+rev_e5_fig_r5c,b,frozen,Deduplicated − published pool,160,-0.0050,-0.0636,0.0533,"ΔMAE, deduplicated − published (°C)","two-way bootstrap (8+8 subsets, 396 shared proteins)"
+rev_e5_fig_r5c,b,frozen,Deduplicated − published pool,320,-0.0334,-0.1428,0.0570,"ΔMAE, deduplicated − published (°C)","two-way bootstrap (8+8 subsets, 396 shared proteins)"
+rev_e5_fig_r5c,b,frozen,Deduplicated − published pool,640,0.0036,-0.0413,0.0527,"ΔMAE, deduplicated − published (°C)","two-way bootstrap (8+8 subsets, 396 shared proteins)"
+rev_e5_fig_r5c,b,frozen,Deduplicated − published pool,2000,-0.0197,-0.0658,0.0258,"ΔMAE, deduplicated − published (°C)","two-way bootstrap (8+8 subsets, 396 shared proteins)"
+rev_e5_fig_r5c,b,frozen,Deduplicated − published pool,10000,0.0589,-0.0407,0.1581,"ΔMAE, deduplicated − published (°C)","two-way bootstrap (8+8 subsets, 396 shared proteins)"

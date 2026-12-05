@@ -1,5 +1,14 @@
 # Local artifacts (large, reproducible)
 data/md/rosetta_traj/
+# Externally hosted datasets fetched for the revision round (Meltome Atlas Tm,
+# Tsuboyama mega-scale dG). Re-fetch with scripts/fetch_external_data.py; the
+# provenance and checksums are tracked in data/external/MANIFEST.tsv.
+data/external/*/
+# E5's label tables, derived from those pools (62 MB). Rebuild with
+# scripts/build_rev_e5_labels.py; row counts and SHA-256 digests are tracked in
+# data/source_labels/rev_e5/LABELS.json, and every result JSON records the digest
+# of the pool it trained on. The much smaller rev_e2e3 tables stay tracked.
+data/source_labels/rev_e5/*.csv
 zenodo/
 models/esm2_t6_8M_vhh/checkpoint-*
 models/esm2_t6_8M_vhh/*.safetensors
@@ -45,3 +54,18 @@ paper/refs/
 paper/cover_letter.md
 paper/README.md
 paper/CLAUDE.md
+*.lock
+
+# E9 (shared/separate hyperparameter re-search): run but not part of this
+# revision; its outputs and scripts are kept on a separate branch.
+results/rev_e9_hpsearch/
+results/rev_e9_hpsearch_*/
+results/rev_e9_final_*/
+results/rev_e9_logs/
+plot/rev_e9_hpsearch.py
+scripts/run_rev_e9.py
+scripts/rev_e9_wait_and_run.py
+# Response to referees (Word); kept local, not tracked
+paper/respo*_to_referees*.docx
+paper/~$*.docx
+paper/revision_text_changes*.docx

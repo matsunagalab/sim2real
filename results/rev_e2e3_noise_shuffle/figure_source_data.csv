@@ -1,0 +1,43 @@
+figure,series,x,y_mae,ci_lo,ci_hi,interval_kind
+rev_e2_fig_r2a,FEP + noise,0,7.0275,6.8217,7.2360,"paired delta vs Tm-only, drawn around the absolute MAE"
+rev_e2_fig_r2a,seed 1,0,7.0275,,,per-seed MAE
+rev_e2e3_fig_r2b,"σ = 0 (FEP, tracked)",0,-0.2447,-0.4504,-0.0362,paired delta vs Tm-only
+rev_e2_fig_r2a,FEP + noise,1,7.0356,6.8521,7.2238,"paired delta vs Tm-only, drawn around the absolute MAE"
+rev_e2_fig_r2a,seed 1,1,7.0225,,,per-seed MAE
+rev_e2_fig_r2a,seed 2,1,7.0194,,,per-seed MAE
+rev_e2_fig_r2a,seed 3,1,7.0650,,,per-seed MAE
+rev_e2e3_fig_r2b,σ = 1,1,-0.2365,-0.4201,-0.0484,paired delta vs Tm-only
+rev_e2_fig_r2a,FEP + noise,2,7.0097,6.8257,7.1957,"paired delta vs Tm-only, drawn around the absolute MAE"
+rev_e2_fig_r2a,seed 1,2,6.9800,,,per-seed MAE
+rev_e2_fig_r2a,seed 2,2,6.9863,,,per-seed MAE
+rev_e2_fig_r2a,seed 3,2,7.0626,,,per-seed MAE
+rev_e2e3_fig_r2b,σ = 2,2,-0.2625,-0.4465,-0.0765,paired delta vs Tm-only
+rev_e2_fig_r2a,FEP + noise,3,7.0686,6.8926,7.2470,"paired delta vs Tm-only, drawn around the absolute MAE"
+rev_e2_fig_r2a,seed 1,3,7.0608,,,per-seed MAE
+rev_e2_fig_r2a,seed 2,3,7.1032,,,per-seed MAE
+rev_e2_fig_r2a,seed 3,3,7.0416,,,per-seed MAE
+rev_e2e3_fig_r2b,σ = 3,3,-0.2036,-0.3796,-0.0252,paired delta vs Tm-only
+rev_e2_fig_r2a,FEP + noise,5,7.0760,6.9439,7.2104,"paired delta vs Tm-only, drawn around the absolute MAE"
+rev_e2_fig_r2a,seed 1,5,7.0268,,,per-seed MAE
+rev_e2_fig_r2a,seed 2,5,7.0818,,,per-seed MAE
+rev_e2_fig_r2a,seed 3,5,7.1193,,,per-seed MAE
+rev_e2e3_fig_r2b,σ = 5,5,-0.1962,-0.3283,-0.0618,paired delta vs Tm-only
+rev_e2_fig_r2a,FEP + noise,10,7.1405,7.0239,7.2574,"paired delta vs Tm-only, drawn around the absolute MAE"
+rev_e2_fig_r2a,seed 1,10,7.2060,,,per-seed MAE
+rev_e2_fig_r2a,seed 2,10,7.0914,,,per-seed MAE
+rev_e2_fig_r2a,seed 3,10,7.1242,,,per-seed MAE
+rev_e2e3_fig_r2b,σ = 10,10,-0.1317,-0.2482,-0.0147,paired delta vs Tm-only
+rev_e2_fig_r2a,FEP + noise,shuffled,7.2283,7.1527,7.3043,"paired delta vs Tm-only, drawn around the absolute MAE"
+rev_e2_fig_r2a,seed 1,shuffled,7.2094,,,per-seed MAE
+rev_e2_fig_r2a,seed 2,shuffled,7.2444,,,per-seed MAE
+rev_e2_fig_r2a,seed 3,shuffled,7.2311,,,per-seed MAE
+rev_e2e3_fig_r2b,shuffled,shuffled,-0.0439,-0.1195,0.0321,paired delta vs Tm-only
+rev_e2e3_fig_r2b,Tm-only at FEP's settings (control),,0.0076,-0.0151,0.0307,paired delta vs Tm-only
+rev_e3_fig_r3b,shuffle 1,,-0.1820,-0.3815,0.0177,"paired delta, FEP - shuffled"
+rev_e3_fig_r3b,shuffle 2,,-0.2169,-0.4520,0.0180,"paired delta, FEP - shuffled"
+rev_e3_fig_r3b,shuffle 3,,-0.2036,-0.4295,0.0198,"paired delta, FEP - shuffled"
+rev_e3_fig_r3b,shuffle pooled,,-0.2008,-0.4210,0.0181,"paired delta, FEP - shuffled"
+results_table,settings (Tm-only at FEP's hyperparameters − Tm-only),,0.0076,-0.0151,0.0307,"paired delta, decomposition step"
+results_table,auxiliary task present (shuffled labels − Tm-only at FEP's HP),,-0.0515,-0.1119,0.0100,"paired delta, decomposition step"
+results_table,label content (FEP − shuffled labels),,-0.2008,-0.4210,0.0181,"paired delta, decomposition step"
+results_table,total (FEP − Tm-only),,-0.2447,-0.4504,-0.0362,"paired delta, decomposition step"

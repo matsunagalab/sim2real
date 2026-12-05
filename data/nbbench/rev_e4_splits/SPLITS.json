@@ -1,0 +1,38 @@
+{
+  "pool": "data/nbbench/train.csv + data/nbbench/val.csv (171 sequences)",
+  "ratio": "57:114",
+  "test_split": "data/nbbench/test.csv (396, fixed, not rewritten)",
+  "generator": "numpy default_rng(seed).permutation",
+  "splits": {
+    "split1": {
+      "seed": 1,
+      "n_train": 57,
+      "n_val": 114,
+      "train_sha256_16": "83da2ab9acbd64be",
+      "val_sha256_16": "879c1287fdd9bb55",
+      "shared_with_original_train": 22,
+      "train_label_mean": 66.797,
+      "val_label_mean": 67.259
+    },
+    "split2": {
+      "seed": 2,
+      "n_train": 57,
+      "n_val": 114,
+      "train_sha256_16": "46aac63420b1174f",
+      "val_sha256_16": "0fb14b2c68adace2",
+      "shared_with_original_train": 19,
+      "train_label_mean": 67.894,
+      "val_label_mean": 66.711
+    },
+    "split3": {
+      "seed": 3,
+      "n_train": 57,
+      "n_val": 114,
+      "train_sha256_16": "16772386963b81f2",
+      "val_sha256_16": "64448a61840f20ec",
+      "shared_with_original_train": 18,
+      "train_label_mean": 67.946,
+      "val_label_mean": 66.685
+    }
+  }
+}

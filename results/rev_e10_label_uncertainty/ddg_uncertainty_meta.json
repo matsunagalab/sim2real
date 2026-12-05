@@ -1,0 +1,20 @@
+{
+  "git_commit": "9a826b346d332f47c88938570a5f3facbbc43e29",
+  "fep": {
+    "n_mutations": 844,
+    "n_with_raw_fold": 840,
+    "missing_fold_by_source": {
+      "odas:1mel": 1,
+      "kazu:1mel_ile": 1,
+      "yasu:4idl": 1,
+      "kazu:4idl_ile": 1
+    },
+    "implied_ref_dev_abs_median": 0.06974710189409405,
+    "implied_ref_dev_abs_p95": 0.7364912561269297,
+    "n_unf_refs_with_raw": 25,
+    "h_unf_median_imputed_value": 0.33669999999999334,
+    "n_h_unf_imputed": 555
+  },
+  "rosetta": "not computed: per-iteration output of the label run not located; the deposited rerun is deliberately not used as a substitute",
+  "foldx": "BuildModel numberOfRuns=1 (Dif_*-all_Repair.fxout has one row per mutation); no replicate output, no FoldX binary on this host"
+}
