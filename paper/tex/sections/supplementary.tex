@@ -136,7 +136,7 @@ hyperparameters fixed in advance rather than searched per condition, no
 auxiliary holdout, and eight nested-prefix subsets of the auxiliary pool
 combined with three model-initialization seeds, giving 24 fits per point. Each
 data set was run at 320 auxiliary labels per model, the budget of the
-heterogeneous nanobody MD panel, and at 10{,}000. Intervals are the two-way
+heterogeneous nanobody MD set, and at 10{,}000. Intervals are the two-way
 bootstrap of that protocol, resampling both the eight subset replicates and the
 396 test sequences, and $\Delta$MAE is taken against the Tm-only baseline of
 the same protocol, 7.27~$^{\circ}$C. Because the two protocols differ, these
@@ -156,6 +156,32 @@ indistinguishable from one another, the largest difference being
 0.059~$^{\circ}$C with every interval containing zero. Averaging the repeats
 does not remove the disagreement between the underlying measurements; it shows
 only that the result does not rest on it.
+
+\subsection*{Hyperparameter-search budget}
+\label{supp:methods_hpo}
+
+For the physical-observable comparison (Fig.~3 of the main text), candidate
+hyperparameters were evaluated on the 114-sequence experimental Tm validation
+set alone using three-seed ensembles at $n = 320$ labels per structure; the
+396-sequence test set was never consulted during selection. Across the six tuned
+conditions (the Tm-only baseline, FEP, MD native-contact $Q$, Rosetta, Rosetta
+random variants, and Rosetta ESM2 variants), the regularization grid comprised
+18 candidate runs per condition with a frozen encoder (3 head learning rates
+$\times$ 3 dropout rates $\times$ 2 weight decays; 108 runs) and 24 per
+condition with a fine-tuned encoder (4 encoder learning rates $\times$ 3 dropout
+rates $\times$ 2 weight decays; 144 runs), for 252 candidate runs in total
+(Supplementary Table~\ref{tab:supp_hpo}). FoldX, added later, had no separate
+search and inherited the settings selected for Rosetta. All final 24-model
+ensembles in Fig.~3 used the unified shared-trunk architecture with separate
+structure heads; the fine-tuned Rosetta (random) condition retained the
+regularization setting ($\text{encoder LR} = 3\times 10^{-5}$, dropout $0.15$,
+weight decay $0.04$) from an earlier source-screen sweep rather than the
+regularization-grid minimum. The data-design comparison (Fig.~2 of the main
+text) and the general-protein auxiliary runs (Supplementary Fig.~S5) used one
+pre-specified hyperparameter set per encoder regime with no per-condition
+search, and the shuffled-label, label-noise, and re-split controls
+(Supplementary Figs.~S2--S4) held hyperparameters fixed at the main-text FEP and
+Tm-only values.
 
 \subsection*{Statistics}
 \label{supp:methods_stats}
@@ -274,7 +300,7 @@ FLIP cross-species split) or the folding free energies of small domains
 (mega-scale cDNA-display proteolysis) were supplied as the auxiliary task;
 negative values would mean lower Tm error. Rows are grouped by the number of
 auxiliary labels per model, 320 being the budget of the heterogeneous nanobody
-MD panel of Fig.~2 of the main text. Both intervals at 320 contain zero, and
+MD set of Fig.~2 of the main text. Both intervals at 320 contain zero, and
 raising the general data about thirtyfold produced no benefit either: the
 melting-temperature interval still contains zero, and the folding free energies
 became worse than the Tm-only baseline. Frozen
@@ -283,3 +309,53 @@ hyperparameters, no auxiliary holdout); whiskers are 95\% two-way bootstrap
 intervals over the eight subset replicates and the 396 test sequences.}
 \label{fig:supp_general_protein}
 \end{figure}
+
+\clearpage
+
+% ===========================================================================
+\section*{Supplementary Tables}
+% ===========================================================================
+
+\begin{table}[!ht]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\caption{Hyperparameter-search budget and selected settings for the
+physical-observable comparison (Fig.~3 of the main text). Candidate runs
+evaluated the regularization grid on the 114-sequence Tm validation set using
+three-seed ensembles at $n = 320$ labels per structure (18 candidates per
+condition with a frozen encoder: head learning rate $\in \{10^{-3}, 5\times 10^{-4}, 2\times 10^{-4}\}$,
+dropout $\in \{0.05, 0.15, 0.30\}$, weight decay $\in \{0.02, 0.10\}$; 24
+candidates per condition with a fine-tuned encoder: encoder learning rate
+$\in \{10^{-4}, 5\times 10^{-5}, 3\times 10^{-5}, 10^{-5}\}$, dropout
+$\in \{0.05, 0.15, 0.30\}$, weight decay $\in \{0.02, 0.10\}$, with head
+learning rate fixed at $3\times 10^{-4}$), totalling 252 candidate runs across
+the six tuned conditions. All final 24-model ensembles used the shared trunk
+with separate structure heads.}
+\label{tab:supp_hpo}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Encoder & Condition & Candidates & Head LR & Encoder LR & Dropout & Weight decay \\
+\midrule
+Frozen & Tm-only (baseline) & 18 & $1\times 10^{-3}$ & --- & 0.05 & 0.10 \\
+Frozen & FEP $\Delta\Delta G$ & 18 & $1\times 10^{-3}$ & --- & 0.05 & 0.02 \\
+Frozen & MD native-contact $Q$ & 18 & $1\times 10^{-3}$ & --- & 0.05 & 0.02 \\
+Frozen & Rosetta $\Delta\Delta G$ & 18 & $5\times 10^{-4}$ & --- & 0.30 & 0.02 \\
+Frozen & FoldX $\Delta\Delta G^{\mathrm{a}}$ & 0 & $5\times 10^{-4}$ & --- & 0.30 & 0.02 \\
+Frozen & Rosetta (random) & 18 & $1\times 10^{-3}$ & --- & 0.15 & 0.10 \\
+Frozen & Rosetta (ESM2) & 18 & $1\times 10^{-3}$ & --- & 0.05 & 0.02 \\
+\midrule
+Fine-tuned & Tm-only (baseline) & 24 & $3\times 10^{-4}$ & $5\times 10^{-5}$ & 0.30 & 0.02 \\
+Fine-tuned & FEP $\Delta\Delta G$ & 24 & $3\times 10^{-4}$ & $3\times 10^{-5}$ & 0.15 & 0.10 \\
+Fine-tuned & MD native-contact $Q$ & 24 & $3\times 10^{-4}$ & $1\times 10^{-5}$ & 0.15 & 0.02 \\
+Fine-tuned & Rosetta $\Delta\Delta G$ & 24 & $3\times 10^{-4}$ & $1\times 10^{-5}$ & 0.15 & 0.10 \\
+Fine-tuned & FoldX $\Delta\Delta G^{\mathrm{a}}$ & 0 & $3\times 10^{-4}$ & $1\times 10^{-5}$ & 0.15 & 0.10 \\
+Fine-tuned & Rosetta (random)$^{\mathrm{b}}$ & 24 & $3\times 10^{-4}$ & $3\times 10^{-5}$ & 0.15 & 0.04 \\
+Fine-tuned & Rosetta (ESM2) & 24 & $3\times 10^{-4}$ & $1\times 10^{-5}$ & 0.15 & 0.10 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\footnotesize\raggedright
+$^{\mathrm{a}}$FoldX was added after the initial search and inherited the settings selected for Rosetta.\\
+$^{\mathrm{b}}$Retained the regularization setting from an earlier source-screen sweep rather than the regularization-grid minimum.
+\end{table}

@@ -16,6 +16,11 @@ FoldX lowered frozen-encoder error while Rosetta did not. None of these labels i
 Tm: $\Delta\Delta G$ is a change in stability defined against a wild type, yet
 supplying it as an auxiliary task lowered the error of an absolute Tm prediction,
 so a relative thermodynamic quantity can be transferred to an absolute one.
+Unlike earlier approaches that map a computed mutation energy directly onto
+$\Delta$Tm for the same variant, the computed quantity here is never an input
+and its auxiliary head is discarded at prediction time; absolute Tm is predicted
+from sequence alone for unrelated nanobodies with no simulation required at
+inference.
 
 Across all comparisons, the number of computed labels showed no simple relation to
 Tm error. In practice, a stability calculation aimed at Tm prediction is only as

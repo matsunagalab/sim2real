@@ -154,10 +154,15 @@ quantity.
 
 FEP $\Delta\Delta G$ is nevertheless not Tm. It is a difference, defined for a
 mutation relative to its wild type on one scaffold, whereas Tm is an absolute
-temperature measured for each sequence on its own. What the present result adds
-is that this difference information still transfers: $\Delta\Delta G$ values
-computed on point mutations of two scaffolds lowered the absolute Tm error on 396
-unrelated sequences. A quantitative thermodynamic measure of how stability
+temperature measured for each sequence on its own. This setting also differs
+from earlier studies that predict $\Delta$Tm from computed mutation energies:
+in those approaches the computed $\Delta\Delta G$ is an input for the same
+variant whose $\Delta$Tm is predicted, so a calculation is required for every
+target sequence. Here the computed quantity is never an input, but a training
+target on a second output head that is discarded at prediction time; absolute Tm
+is predicted from sequence alone for 396 unrelated nanobodies with no simulation
+run for any test sequence, so the transfer crosses both the physical quantity
+and the sequence space. A quantitative thermodynamic measure of how stability
 changes is therefore useful for predicting an absolute property, provided it
 enters as an auxiliary task rather than as an estimate of the target.
 
@@ -169,7 +174,10 @@ to ESM2 fine-tuned on nanobody Tm recovered features for surface charge,
 hydrophobic-core packing, the VHH tetrad, and disulfide bonds
 \citep{Murakami2025Mechanistic}. A fine-tuned encoder can organise its
 representation around the interactions that set nanobody stability, and the
-$\Delta\Delta G$ labels carry information about exactly those interactions.
+$\Delta\Delta G$ labels carry information about exactly those interactions; as
+the shuffled-label control below shows, however, with a fine-tuned encoder the
+gain reflects both this sequence-specific signal and a multi-task regularization
+effect rather than feature alignment alone.
 Testing this directly
 would require comparing the features learned by Tm-only, Tm+FEP, and Tm+MD models
 under one architecture.
@@ -292,21 +300,23 @@ the published split, so these re-splits vary the data and the checkpoint
 selection but not the search.
 
 \textbf{General protein data.} Broader protein data did not substitute for
-calculations on the target structures. We supplied as the auxiliary task either
+calculations on the target structures under a frozen encoder. We supplied as the
+auxiliary task either
 general-protein melting temperatures from the Meltome Atlas \citep{Jarzab2020Meltome,Dallago2021FLIP} or
 the folding free energies of small domains measured at mega scale
-\citep{Tsuboyama2023MegaScale}, under the data-design protocol (Supplementary
-Fig.~S5). At the 320-label budget of the heterogeneous nanobody panel neither
+\citep{Tsuboyama2023MegaScale}, using a frozen encoder under the data-design
+protocol (Supplementary
+Fig.~S5). At the 320-label budget of the heterogeneous nanobody set neither
 differed from the Tm-only baseline ($+0.036^\circ$C and $-0.043^\circ$C, both
 intervals containing zero), and raising the budget about thirtyfold to 10{,}000
 labels did not help either: the melting temperatures still contained zero
 ($+0.052^\circ$C) and the folding free energies became worse than Tm-only
 ($+0.318^\circ$C; 95\% CI, $+0.009$ to $+0.656^\circ$C). For comparison, the 640
-FEP labels computed on the two target structures lowered error by
-$-0.245^\circ$C. A far smaller set of calculations on the structures of interest
-was thus worth more than general data of either kind, at least up to the budgets
-we could train; we did not train on the full pools, so we cannot exclude a benefit
-beyond them.
+FEP labels computed on the two target structures lowered frozen-encoder error by
+$0.245^\circ$C. A far smaller set of calculations on the structures of interest
+was thus worth more than general data of either kind in this regime, at least up
+to the budgets we could train; we did not train on the full pools or with a
+fine-tuned encoder, so we cannot exclude a benefit beyond those settings.
 
 \subsection{Limitations and future directions}
 
@@ -318,7 +328,12 @@ intervals, which resample the
 fixed test proteins after predictions are averaged across models, likewise omit
 some of the uncertainty from selecting auxiliary samples, seeds, and settings;
 the re-splitting check covers the division of the experimental data but not a
-repeated hyperparameter search. A
+repeated hyperparameter search. Using the 8M-parameter ESM2 encoder also does
+not establish overall computational efficiency: it was chosen to limit
+overfitting on 57 training sequences (with 35M and 650M checks confirming that
+the gain persists across encoder sizes), whereas total cost is dominated by
+generating the auxiliary labels---most notably the FEP calculations---and
+training 24-model ensembles per condition. A
 stricter test would need larger and more diverse Tm data, identical-variant
 calculations on more structures, a single shared model across conditions, and
 confirmation against newly measured Tm values rather than existing ones.

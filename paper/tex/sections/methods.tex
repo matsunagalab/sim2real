@@ -20,10 +20,13 @@ with a Tm-only model whose ESM2 encoder was frozen or fine-tuned in the same way
 
 We used the Tm data set from NbBench, a public nanobody benchmark
 \citep{Zhang2025NbBench}. To create the low-data setting, we reassigned the three
-published NbBench splits by role: the published validation split (57 sequences)
+published NbBench splits by role without redrawing them: the published
+validation split (57 sequences)
 became our training set, the published test split (114 sequences) our validation
 set for model selection, and the published training split (396 sequences) our
-final test set. Model parameters were fitted on the 57-sequence training set,
+final test set. Because the published splits were kept intact, the
+sequence-similarity structure among training, validation, and test sets is the
+one established by NbBench. Model parameters were fitted on the 57-sequence training set,
 checkpoints and hyperparameters were selected on the 114-sequence validation set,
 and the 396-sequence test set was used only for final evaluation.
 Tm values were stored in degrees Celsius. We fit a robust scaler and then a
@@ -86,9 +89,8 @@ Heterogeneous MD & Native-contact $Q$ & SAbDab nanobody structures & 763 & MD, 4
 \end{table*}
 
 The random and ESM2-proposed sets each contained 1000 two-point-mutation
-variants per structure. In the heterogeneous MD data set, each SAbDab structure
-was prepared separately, so a sequence solved in more than one structure, for
-example by different experiments or groups, could appear in more than one sample.
+variants per structure. The heterogeneous MD data set contained 763 distinct
+SAbDab nanobody sequences after quality control (below).
 
 We chose 1MEL and 4IDL as the two scanned structures for the difference in
 their CDR3 conformation. Because each auxiliary label is computed on a fixed
@@ -302,7 +304,7 @@ We ranked the candidate settings that were run by the mean absolute error (MAE)
 of a three-seed ensemble on the experimental Tm validation set, using $n=320$
 samples per structure. The selected setting was then trained as a 24-model
 ensemble for the final test result; FoldX, added later, reused the Rosetta
-setting. Label-count curves used the same selected setting at $n=20$, 80, 160,
+setting (Supplementary Table~S1). Label-count curves used the same selected setting at $n=20$, 80, 160,
 and 320 per structure; they were not retuned at each point. Within this
 comparison a single run seed controlled all randomness, including the sampling of
 computed labels and the auxiliary training--holdout split described above.
