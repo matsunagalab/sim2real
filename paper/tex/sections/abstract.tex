@@ -7,8 +7,9 @@ remain too scarce to train accurate machine-learning models. While molecular
 simulations can supply abundant stability-related descriptors, they yield
 relative or surrogate quantities rather than absolute Tm, leaving open what kind
 of computed data most effectively aids Tm prediction. Here, we investigated how
-the choice of computed physical quantity and sequence selection governs transfer
-performance in a multi-task framework that pairs a protein language model (ESM2)
+two design choices---the computed physical quantity and sequence selection---govern
+transfer performance in a multi-task transfer-learning framework that pairs a
+protein language model (ESM2)
 with simulation labels as auxiliary targets. Across controlled comparisons in a
 low-data regime, we found that predictive gains depend critically on both design
 choices. Specifically, mutation-induced free-energy changes ($\Delta\Delta G$)
@@ -16,11 +17,12 @@ from alchemical free-energy perturbation (FEP) consistently improved absolute Tm
 prediction regardless of whether the encoder was frozen or fine-tuned.
 Furthermore, when comparing sequence selection strategies for molecular dynamics
 (MD) descriptors, sequence-diverse nanobody sets yielded measurably better Tm
-accuracy than single-scaffold mutation scans once the encoder was fine-tuned.
+accuracy than fixed-scaffold single-mutation scans once the encoder was fine-tuned.
 These findings demonstrate that relative thermodynamic calculations can sharpen
 sequence representations for an absolute experimental property, offering
-practical guidance on which sequences and physical quantities to compute when
-allocating costly simulation resources in data-limited protein engineering.
+practical guidance on which sequences to simulate and which physical quantities
+to compute when allocating costly simulation resources in data-limited protein
+engineering.
 \end{abstract}
 
 \begin{keywords}
@@ -34,8 +36,8 @@ Computed stability measures such as mutation-induced free-energy changes
 melting temperature (Tm) measured in the laboratory. We show that supplying them
 as auxiliary tasks in multi-task transfer learning refines protein language model
 representations and improves absolute Tm prediction. Crucially, transfer efficacy
-depends on pre-simulation design---selecting a physical descriptor aligned with
-the target property and sequences diverse enough to reshape the model's
+depends on pre-simulation design---selecting both a physical descriptor aligned
+with the target property and sequences diverse enough to reshape the model's
 representation. These design principles provide a framework for data-efficient
 machine learning and strategic resource allocation in nanobody engineering and
 other measurement-limited domains.

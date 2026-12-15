@@ -25,17 +25,17 @@ they differ substantially in protein architecture and experimental context.
 Tsuboyama et al., for example, reported on the order of $10^5$ high-quality
 folding-stability measurements for single and double mutants of several hundred
 natural and designed protein domains \citep{Tsuboyama2023MegaScale}. However,
-those domains are only 40--72 residues long---much shorter than a VHH
+those domains are mostly 40--72 residues long---much shorter than a VHH
 domain---and report unfolding free energies ($\Delta G$) rather than thermal
 melting temperatures (Tm). Proteome-wide thermal-stability surveys cover far more
-sequences, but they measure melting behaviour in cell lysates or intact cells
+sequences, but they measure melting behavior in cell lysates or intact cells
 rather than for purified proteins \citep{Jarzab2020Meltome}. Nanobody-specific
 databases, by contrast, remain small, comprising only a few hundred sequences
 \citep{ValdesTresanco2023NbThermo,Zhang2025NbBench}.
 
 Transfer learning is the standard response to such data scarcity. Protein
 language models (PLMs) such as ESM2 learn sequence representations from large
-unlabelled protein databases
+unlabeled protein databases
 \citep{Rives2021Biological,Lin2023Evolutionary,Hayes2025-pd}, and transferring
 those representations---by training a prediction head on frozen embeddings or by
 fine-tuning the encoder---improves prediction across many protein properties
@@ -47,7 +47,7 @@ hundreds of measured sequences are available
 \citep{Alvarez2024TEMPRO,Ramon2025-oy,Mao2026-yf}. Two limits of this route
 matter here. First, transfer across domains is not automatic: a model fine-tuned
 on the short mega-scale domains was less accurate on longer proteins
-\citep{Chu2024EsmTherm}. Second, with only a few dozen labelled nanobodies, the
+\citep{Chu2024EsmTherm}. Second, with only a few dozen labeled nanobodies, the
 supervised signal is too weak to adapt a large encoder on its own, which
 motivates adding a second, more abundant training signal. Multi-task learning
 provides that mechanism: an auxiliary task sharing the encoder constrains its
@@ -89,7 +89,7 @@ Determining which physical quantity a simulation should compute to aid Tm
 prediction, and for which sequences it should be evaluated, is therefore a
 critical design problem. Both choices must be fixed before any simulation runs
 and are costly to revise afterward. For sequence selection, one can assemble a
-heterogeneous panel from diverse nanobody structures, which spans broad sequence
+heterogeneous set from diverse nanobody structures, which spans broad sequence
 variation but introduces confounding differences such as varying sequence
 lengths. Alternatively, one can perform a single-mutation scan on a fixed
 scaffold, holding the structural background constant to isolate individual
@@ -135,7 +135,7 @@ computed property used as the auxiliary target. The task identifier selects whic
 head is read for a given example. Only the Tm head is used at prediction time;
 the computed-label head exists to let the computed labels shape the shared
 representation during training.
-(b) The two nanobody structures used for the FEP and single mutation scan labels,
+(b) The two nanobody structures used for the FEP and single-mutation scan labels,
 the anti-lysozyme VHH 1MEL and the anti-cholera-toxin VHH 4IDL, with CDR3 shown
 in orange. The two differ in CDR3 conformation: in 1MEL the loop folds back over
 the domain, whereas in 4IDL it projects away from it as an upright
@@ -152,14 +152,14 @@ eight label subsets, each a three-seed ensemble.}
 Among the physical quantities, FEP $\Delta\Delta G$ gave the lowest test error
 and was the only computed label to lower error significantly with both encoders;
 FoldX $\Delta\Delta G$ helped with the frozen encoder and outperformed Rosetta,
-whereas the MD native-contact and Rosetta labels gave little or no improvement,
+whereas the MD native-contact $Q$ and Rosetta labels gave little or no improvement,
 showing that the choice of method matters even between two estimators of the same
 quantity. Between the two sequence-selection strategies, the sequence-diverse
 heterogeneous set lowered error only when the encoder was fine-tuned, whereas the
-single-mutation scan did not help in either encoder, indicating that sequence
+single-mutation scan did not help with either encoder, indicating that sequence
 diversity pays off only when the representation can adapt to it. Label count
 alone did not determine transfer, as data sets of similar size yielded markedly
 different gains. Taken together, these results indicate that limited computing
-time is best spent computing a quantity closely aligned with the target
+time is best spent calculating a quantity closely aligned with the target
 property---using a transferable calculation---across a sequence set
 diverse enough to reshape the encoder, rather than simply generating more labels.

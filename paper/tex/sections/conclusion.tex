@@ -4,12 +4,12 @@
 
 We tested whether computed protein-stability labels can improve nanobody Tm
 prediction when only a few dozen measured Tm values are
-available, and we asked which design choice matters more, the sequence variants
-that are computed or the physical quantity. Computed labels did not help
+available, and we asked which design choice matters more: the sequence variants
+that are simulated or the physical quantity. Computed labels did not help
 uniformly. Between two MD data sets that shared one MD protocol and $Q$ definition
 and differed only in their sequences, the sequence-diverse heterogeneous set
-lowered Tm error once the encoder was fine-tuned, whereas the single mutation scan
-did not help in either encoder. FEP gave the lowest test MAE with both frozen and
+lowered Tm error once the encoder was fine-tuned, whereas the single-mutation scan
+did not help with either encoder. FEP gave the lowest test MAE with both frozen and
 fine-tuned ESM2 and was the only computed label whose 95\% interval excluded zero in both;
 even among empirical $\Delta\Delta G$ methods the choice of tool mattered, as
 FoldX lowered frozen-encoder error while Rosetta did not. None of these labels is

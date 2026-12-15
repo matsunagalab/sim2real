@@ -34,6 +34,11 @@
 \renewcommand\citeform[1]{S#1}
 \makeatletter
 \renewcommand\@biblabel[1]{[S#1]}
+% Use S1, S2, ... page footers instead of the main-article placeholder e000000_N
+\def\ps@plain{\let\@mkboth\@gobbletwo
+  \def\@oddhead{}\def\@evenhead{}%
+  \def\@oddfoot{\hfil S\thepage}%
+  \def\@evenfoot{\hfil S\thepage}}
 \makeatother
 \renewcommand\refname{Supplementary References}
 
@@ -54,7 +59,7 @@
 
 \input{sections/supplementary}
 
-\clearpage
+\vspace{1.5em}
 
 \bibliographystyle{bppb}
 \bibliography{refs}

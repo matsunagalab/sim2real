@@ -15,10 +15,10 @@ Tm error.
 
 We ran two comparisons. The first asks which sequences a calculation should
 cover: it contrasts two ways of building an MD label set of the same quantity, a
-single mutation scan of two structures against a heterogeneous set of many
+single-mutation scan of two structures against a heterogeneous set of many
 nanobodies (Fig.~\ref{fig:data_design}). The second asks which quantity should be
 computed: it compares FEP, MD native-contact $Q$, Rosetta, and FoldX labels on
-one identical set of variants (Fig.~\ref{fig:physical_observable}). Because the
+an identical set of variants (Fig.~\ref{fig:physical_observable}). Because the
 two were run under different protocols, each has its own Tm-only baseline. The
 data-design comparison used one pre-specified protocol for both data sets, and
 its baseline reached an MAE of $7.27^\circ$C with frozen ESM2 and $7.07^\circ$C
@@ -37,35 +37,35 @@ fine-tuned it scaled cleanly: its MAE fell at every step, from $7.16^\circ$C at
 $n=20$ through $7.09^\circ$C at $n=80$ and $6.95^\circ$C at $n=160$ to
 $6.76^\circ$C at $n=320$, crossing the $7.07^\circ$C Tm-only baseline between
 $n=80$ and $n=160$ and ending clearly below it. This is the data-scaling
-behaviour reported when computed data are added to a smaller experimental set in
-Sim2Real materials-property prediction \citep{Minami2025Scaling}. The single
-mutation scan did not scale. It reached its lowest error at $n=160$
+behavior reported when computed data are added to a smaller experimental set in
+Sim2Real materials-property prediction \citep{Minami2025Scaling}. The single-mutation
+scan did not scale. It reached its lowest error at $n=160$
 ($6.92^\circ$C fine-tuned, $\Delta$MAE $-0.15^\circ$C) and then returned to the
-baseline at $n=320$, so beyond a few hundred labels more of them stopped helping
-and undid the gain.
+baseline at $n=320$, so increasing the label count from 160 to 320 stopped
+helping and undid the earlier gain.
 
 We then contrasted the two ways of building the MD label set at the largest label
 count (Fig.~\ref{fig:data_design}c). Both used the same 400~K production and the
 same hydrophilic native-contact $Q$ definition over the same window, entered the
 model through the same MD head, and were sampled to the same $n=320$, so they
 differed only in the sequences they covered. Relative to each regime's own Tm-only
-model, adding the heterogeneous label changed MAE by $-0.09^\circ$C with a frozen
+model, adding the heterogeneous MD labels changed MAE by $-0.09^\circ$C with a frozen
 encoder (95\% CI, $-0.18$ to $+0.02^\circ$C) and by $-0.30^\circ$C with a
-fine-tuned encoder (95\% CI, $-0.56$ to $-0.07^\circ$C), whereas the single
-mutation scan changed MAE by $+0.01^\circ$C in both encoders (95\% CI, $-0.11$ to
+fine-tuned encoder (95\% CI, $-0.56$ to $-0.07^\circ$C), whereas the single-mutation
+scan changed MAE by $+0.01^\circ$C with both encoders (95\% CI, $-0.11$ to
 $+0.14^\circ$C frozen; $-0.21$ to $+0.23^\circ$C fine-tuned). A direct contrast
 between the two designs confirmed the difference. With a fine-tuned encoder the
 scan's MAE exceeded the heterogeneous set's by $0.31^\circ$C (95\% CI, $+0.08$
 to $+0.56^\circ$C), while with a frozen encoder the gap was smaller and not
 significant ($+0.10^\circ$C; 95\% CI, $-0.01$ to $+0.23^\circ$C). The
-sequence-diverse data set, not the single mutation scan, lowered the Tm error, and
+sequence-diverse data set, not the single-mutation scan, lowered the Tm error, and
 only after fine-tuning.
 
 Because the two data sets shared one $Q$ definition and one delivery, their
 different effect on the Tm error must come from the sequences each covered. The
-single mutation scan holds the structural background fixed, so its labels vary
+single-mutation scan holds the structural background fixed, so its labels vary
 only over point mutations of two scaffolds; this narrow variation added little
-that the model could use for Tm in either encoder. Its non-monotonic curve is
+that the model could use for Tm with either encoder. Its non-monotonic curve is
 consistent with negative transfer, in which an auxiliary task carrying little
 task-relevant signal begins to compete with the target task as its share of the
 training data grows \citep{Zhang2023NegativeTransfer}. The heterogeneous set, by
@@ -79,9 +79,9 @@ encoder could adapt to it and enough labels were available.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_rev02_data_design_paired_ci}
-\caption{Data design for the MD label: a single mutation scan versus a
+\caption{Data design for the MD label: a single-mutation scan versus a
 heterogeneous nanobody set. (a, b) Tm test MAE against the number of
-MD labels each model sampled, $n$, for the single mutation scan (blue) and the
+MD labels each model sampled, $n$, for the single-mutation scan (blue) and the
 heterogeneous set (gray), with a frozen (a) and a fine-tuned (b) encoder; the
 dashed line is the Tm-only baseline. For the scan, $n$ is split evenly across the
 1MEL and 4IDL pools. Points are dodged slightly in $n$ so that the whiskers do
@@ -93,11 +93,11 @@ intervals of the paired difference, not of the absolute MAE, which is why they
 are narrower than the uncertainty of either MAE on its own: variance shared
 between the two models cancels in the pairing. (c) Design contrast at the largest label
 count ($n=320$): $\Delta$MAE against each regime's own Tm-only model for the
-single mutation scan and the heterogeneous set, with a frozen (filled square)
+single-mutation scan and the heterogeneous set, with a frozen (filled square)
 and a fine-tuned (open circle) encoder; negative values mean lower Tm error. Both
 MD data sets used the same 400~K MD, the same hydrophilic native-contact $Q$, and
 the same MD head, and differed only in their sequences; the heterogeneous
-set covered diverse nanobody structures, whereas the single mutation scan used
+set covered diverse nanobody structures, whereas the single-mutation scan used
 mutations of 1MEL and 4IDL. Each data set is a 24-fit ensemble (eight label
 subsets $\times$ three seeds); whiskers in (c) are 95\% two-way bootstrap
 intervals over the subset replicates and the 396 test sequences.}
@@ -106,10 +106,13 @@ intervals over the subset replicates and the 396 test sequences.}
 
 \subsection{FEP had the lowest test MAE with both encoders}
 
-We then compared the labels by the physical quantity used as the computational
-label, all on the shared architecture with separate structure heads and
-with hyperparameters selected on the Tm validation set
-(Fig.~\ref{fig:physical_observable}). FEP, MD native-contact $Q$, Rosetta, and
+We then compared the auxiliary data sets by the computed physical quantity, all
+on the shared architecture with separate structure heads and with
+hyperparameters selected on the Tm validation set
+(Fig.~\ref{fig:physical_observable}; Supplementary Table~S1, noting that FoldX
+was added later and inherited Rosetta's selected settings without a separate
+search, and fine-tuned Rosetta random variants retained a weight decay of 0.04
+from an earlier sweep). FEP, MD native-contact $Q$, Rosetta, and
 FoldX were all computed on the identical single-point-mutation subset of 1MEL and
 4IDL, so these four labels differ only in the physical quantity; the two remaining
 Rosetta labels scored two-point-mutation variants of the same structures.
@@ -119,9 +122,11 @@ $-0.245^\circ$C from the $7.27^\circ$C Tm-only baseline (95\% CI, $-0.450$ to
 $-0.036^\circ$C), and FoldX reached $7.09^\circ$C ($\Delta$MAE $-0.181^\circ$C;
 95\% CI, $-0.298$ to $-0.065^\circ$C); both intervals lay below zero, and FoldX
 gave a lower error than Rosetta in a direct paired comparison ($\Delta$MAE
-$-0.135^\circ$C; 95\% CI, $-0.223$ to $-0.047^\circ$C). The MD
-native-contact $Q$ ($-0.111^\circ$C) and Rosetta ($-0.046^\circ$C) labels moved
-MAE toward the baseline but with intervals that included zero, and neither Rosetta
+$-0.135^\circ$C; 95\% CI, $-0.223$ to $-0.047^\circ$C, a conservative comparison
+because FoldX used Rosetta's selected settings). The MD
+native-contact $Q$ ($-0.111^\circ$C) and Rosetta ($-0.046^\circ$C) labels lowered
+MAE slightly relative to the baseline, but with intervals that included zero, and
+neither Rosetta
 variant-selection label helped. With a fine-tuned encoder, FEP reached an MAE of
 $6.35^\circ$C, the lowest in the study; its $\Delta$MAE from the $6.72^\circ$C
 Tm-only baseline was $-0.368^\circ$C (95\% CI, $-0.498$ to $-0.235^\circ$C), now
@@ -139,15 +144,17 @@ state is held, so a mutation that FEP scores as destabilizing is, on average,
 the kind of mutation that also lowers Tm. The high-temperature $Q$ instead
 counts how many native contacts survive during a finite simulation, a measure of
 persistence rather than a free energy; on the same mutations it is nearly
-uncorrelated with the FEP values (Spearman 0.10 for 1MEL and 0.18 for 4IDL), and
+uncorrelated with the FEP values (Spearman $\rho = 0.10$ for 1MEL and $0.17$ for
+4IDL), and
 it did not lower Tm error with either encoder. The shuffled-label control points
 the same way: what the auxiliary task has to supply is a sequence-specific
 ordering of mutations by stability, because destroying the pairing while keeping
-the label distribution removed most of the gain (Supplementary Fig.~S2).
+the label distribution removed most of the frozen-encoder gain and about 40\% of
+the fine-tuned gain (Supplementary Fig.~S2).
 
 The two empirical $\Delta\Delta G$ estimators nevertheless behaved differently.
 FoldX significantly lowered frozen-encoder error and outperformed Rosetta, which
-was indistinguishable from the baseline. A physics-based $\Delta\Delta G$ can
+was indistinguishable from the baseline. An empirical $\Delta\Delta G$ can
 therefore transfer, but
 whether it does depends on the particular method and not only on the target
 quantity.
@@ -172,7 +179,7 @@ features, so the auxiliary task sharpens the part of the representation the Tm
 output needs. Our earlier work supports this reading: sparse autoencoders applied
 to ESM2 fine-tuned on nanobody Tm recovered features for surface charge,
 hydrophobic-core packing, the VHH tetrad, and disulfide bonds
-\citep{Murakami2025Mechanistic}. A fine-tuned encoder can organise its
+\citep{Murakami2025Mechanistic}. A fine-tuned encoder can organize its
 representation around the interactions that set nanobody stability, and the
 $\Delta\Delta G$ labels carry information about exactly those interactions; as
 the shuffled-label control below shows, however, with a fine-tuned encoder the
@@ -192,7 +199,7 @@ $6.22$--$7.23^\circ$C] fine-tuned). FEP, MD native-contact $Q$, Rosetta, and Fol
 were computed on the identical single-point-mutation subset of 1MEL and 4IDL and
 differ only in the physical quantity, while the two Rosetta variant-selection
 labels (random and ESM2) used two-point-mutation variants of the same structures.
-Colour marks the computed quantity (FEP green, MD orange, the others gray) and the
+Color marks the computed quantity (FEP green, MD orange, the others gray) and the
 marker the encoder (frozen filled square, fine-tuned open circle). A label helps
 where it lies to the left of the baseline; whiskers are 95\% paired bootstrap
 intervals of the label-minus-Tm-only difference over the 396 test sequences
@@ -228,7 +235,7 @@ per model, so each model saw the same number of labels, and the pools they were
 drawn from were of similar size (763 heterogeneous samples against 810 scan
 samples across the two structures). Its advantage under a fine-tuned encoder
 therefore comes from the sequences it covers, not from the amount of data. Cost
-was comparable as well: FEP and the single mutation scan needed a similar amount
+was comparable as well: FEP and the single-mutation scan needed a similar amount
 of simulation per variant, although we did not record wall-clock times
 consistently enough for a general cost comparison.
 
@@ -244,8 +251,8 @@ interval that just includes zero ($-0.421$ to $+0.018^\circ$C). With a fine-tune
 encoder both effects were present: the shuffled labels themselves lowered error
 ($-0.222^\circ$C; 95\% CI, $-0.322$ to $-0.122^\circ$C), and FEP lowered it by a
 further $-0.146^\circ$C ($-0.265$ to $-0.026^\circ$C). Having a second task to
-fit therefore helps a fine-tuned encoder in its own right, and about a further
-40\% of its gain requires the labels to be the ones that belong to each sequence.
+fit therefore helps a fine-tuned encoder in its own right, and about 40\% of the
+total gain requires the labels to be paired with their own sequences.
 
 \textbf{Locality of the improvement.} The gain was not concentrated on test
 sequences that resemble the two simulated structures. If the FEP labels helped
@@ -254,7 +261,7 @@ absolute error should grow with similarity to them. We therefore measured, for
 each of the 396 test sequences, its full-length identity to the nearer of the two
 structures and the reduction in its absolute error when the FEP labels were
 added. The two were uncorrelated in both encoder settings (Spearman $\rho =
--0.054$; 95\% CI, $-0.155$ to $+0.049$, frozen; $+0.050$, $-0.059$ to $+0.155$,
+-0.054$ [95\% CI, $-0.155$ to $+0.049$] frozen; $+0.050$ [$-0.059$ to $+0.155$]
 fine-tuned), and the improvement was spread over 220 of the 396 test sequences
 with a frozen encoder and 237 of 396 with a fine-tuned one. This is consistent
 with the labels reshaping features shared across the VHH framework rather than
@@ -267,23 +274,35 @@ or 4IDL.
 \textbf{Label accuracy.} We added Gaussian noise to the raw FEP $\Delta\Delta G$
 before the label transform and retrained the models (Supplementary Fig.~S3).
 With a frozen encoder the gain
-was unchanged up to $\sigma = 5$ kcal~mol$^{-1}$ and still measurable at
-$\sigma = 10$ ($\Delta$MAE $-0.132^\circ$C; 95\% CI, $-0.248$ to
+was largely retained up to $\sigma = 5$ kcal~mol$^{-1}$ and still measurable at
+$\sigma = 10$ kcal~mol$^{-1}$ ($\Delta$MAE $-0.132^\circ$C; 95\% CI, $-0.248$ to
 $-0.015^\circ$C), even though that exceeds twice the standard deviation of the
-labels themselves; with a fine-tuned encoder every noise level lowered error, and
-the ordering among levels was within the spread of the three noise draws. Noise
-of this size leaves a Pearson correlation of about 0.35 with the unperturbed
-labels, whereas shuffling removes the correspondence altogether, which is why
-$\sigma = 10$ still helped a frozen encoder and shuffling did not.
+labels themselves. Noise of this size leaves a Pearson correlation of about 0.35
+between the perturbed and unperturbed scaled labels, whereas shuffling removes
+the correspondence altogether, which explains why $\sigma = 10$ kcal~mol$^{-1}$
+still helped a frozen encoder while shuffling did not. With a fine-tuned encoder
+every noise level lowered error relative to Tm-only: mild noise at $\sigma = 1$
+kcal~mol$^{-1}$ gave a slightly lower MAE ($6.27^\circ$C) than $\sigma = 0$
+($6.35^\circ$C), error varied non-monotonically through $\sigma = 5$
+kcal~mol$^{-1}$ ($6.36^\circ$C), and by $\sigma = 10$ kcal~mol$^{-1}$
+($6.50^\circ$C, $\Delta$MAE $-0.223^\circ$C) it converged to the shuffled-label
+regularization floor ($6.50^\circ$C, $\Delta$MAE $-0.222^\circ$C).
 To place these noise levels against the error of the calculations themselves,
-we estimated their convergence from the existing simulations. The hysteresis
+we estimated their convergence from the existing simulations. Across the 806 of
+810 Fig.~3 mutations with archived raw FEP output, the hysteresis
 between forward and backward FEP transformations in the folded state, a lower
-bound on the error of $\Delta\Delta G$, had a median of about 1 kcal~mol$^{-1}$,
-well inside the range over which accuracy did not change. For the MD labels,
-block averaging of $Q$ over each production
-trajectory gave a median standard error of 0.002--0.003, less than a fifth of
-the spread of $Q$ across variants. Both estimates come from a single set of
-simulations and measure convergence, not agreement with experiment.
+bound on the error of $\Delta\Delta G$, had a median of about 1 kcal~mol$^{-1}$
+(interquartile range $0.4$--$2.5$ kcal~mol$^{-1}$, with 11--12\% above
+5 kcal~mol$^{-1}$), well inside the range over which accuracy held. For the
+1MEL and 4IDL MD mutation-scan trajectories, block averaging of all-backbone $Q$
+over the 40~ns production runs gave a median standard error of 0.002--0.003, less
+than a fifth of the spread of $Q$ across variants (not computed for the
+heterogeneous set). Both estimates come from a single set of
+simulations and measure convergence, not agreement with experiment. For FoldX
+(a single \texttt{BuildModel} evaluation per mutation) and Rosetta (where
+per-iteration outputs of the label-generating \texttt{ddg\_monomer} runs were
+not retained), statistical error bars cannot be computed from the archived
+calculations.
 
 \textbf{Division of the experimental data.} The result did not depend on one
 division of the small experimental data set. Holding the 396-sequence test set
@@ -293,30 +312,33 @@ every re-split and in both encoder settings; pooling the three re-splits gave
 $\Delta$MAE $-0.196^\circ$C (95\% CI, $-0.317$ to $-0.075^\circ$C) frozen and
 $-0.201^\circ$C ($-0.304$ to $-0.096^\circ$C) fine-tuned. Two of the three frozen
 re-splits had intervals below zero on their own, as did all three fine-tuned
-ones. The split used throughout this work gave a larger difference
-($-0.245^\circ$C frozen, $-0.368^\circ$C fine-tuned) than any of the three, so
-the re-splits place the reported effect at the upper end of what redrawing the
-small training set produces. Hyperparameters were held at the values selected for
-the published split, so these re-splits vary the data and the checkpoint
-selection but not the search.
+ones. With a fine-tuned encoder, the split used throughout this work
+($-0.368^\circ$C) gave a larger difference than any of the three re-splits
+($-0.161$ to $-0.275^\circ$C), placing it at the upper end of what redrawing the
+small training set produces; with a frozen encoder, the published split
+($-0.245^\circ$C) lay within the re-split range ($-0.037$ to $-0.313^\circ$C)
+and slightly above the pooled estimate. Hyperparameters were held at the values
+selected for the published split, so these re-splits vary the data and the
+checkpoint selection but not the search.
 
 \textbf{General protein data.} Broader protein data did not substitute for
 calculations on the target structures under a frozen encoder. We supplied as the
 auxiliary task either
 general-protein melting temperatures from the Meltome Atlas \citep{Jarzab2020Meltome,Dallago2021FLIP} or
-the folding free energies of small domains measured at mega scale
+the folding free energies of small domains measured at mega-scale
 \citep{Tsuboyama2023MegaScale}, using a frozen encoder under the data-design
 protocol (Supplementary
 Fig.~S5). At the 320-label budget of the heterogeneous nanobody set neither
 differed from the Tm-only baseline ($+0.036^\circ$C and $-0.043^\circ$C, both
-intervals containing zero), and raising the budget about thirtyfold to 10{,}000
-labels did not help either: the melting temperatures still contained zero
+intervals containing zero), and raising the budget about thirtyfold to 10,000
+labels did not help either: the melting-temperature interval still contained zero
 ($+0.052^\circ$C) and the folding free energies became worse than Tm-only
-($+0.318^\circ$C; 95\% CI, $+0.009$ to $+0.656^\circ$C). For comparison, the 640
-FEP labels computed on the two target structures lowered frozen-encoder error by
-$0.245^\circ$C. A far smaller set of calculations on the structures of interest
-was thus worth more than general data of either kind in this regime, at least up
-to the budgets we could train; we did not train on the full pools or with a
+($+0.318^\circ$C; 95\% CI, $+0.009$ to $+0.656^\circ$C). For reference against
+the same $7.27^\circ$C frozen baseline (under the physical-observable protocol),
+the 640 FEP labels computed on the two target structures lowered frozen-encoder
+error by $0.245^\circ$C. A far smaller set of calculations on the structures of
+interest was thus worth more than general data of either kind in this regime, at
+least up to the budgets tested; we did not train on the full pools or with a
 fine-tuned encoder, so we cannot exclude a benefit beyond those settings.
 
 \subsection{Limitations and future directions}
@@ -345,9 +367,16 @@ A final limitation concerns the size of the effect rather than its direction.
 The improvements reported here are statistically distinguishable from zero but
 practically small: the FEP gain is 5.5\% of the fine-tuned Tm-only error and
 3.4\% of the frozen one, against a test set whose melting temperatures have a
-standard deviation of 10.0$^\circ$C, and the best model in this study, at an MAE
-of 6.35$^\circ$C, remains far from the accuracy that would be needed to rank
-candidate nanobodies for development. What this work establishes is therefore a
+standard deviation of $10.0^\circ$C, and the best model in this study, at an MAE
+of $6.35^\circ$C, remains far from the accuracy that would be needed to rank
+candidate nanobodies for development. Dedicated nanobody predictors trained on
+roughly ten times as many experimental measurements, such as TEMPRO (567
+sequences) and NanoMelt (640 sequences), report MAEs of 4--5$^\circ$C on their
+own held-out splits \citep{Alvarez2024TEMPRO,Ramon2025-oy}; we did not evaluate
+pretrained copies on our 396-sequence test split because NbBench compiles its
+thermostability task from NbThermo, TEMPRO, and NanoMelt, and 88\% (347/396) of
+our test sequences appear verbatim in NbThermo and 84\% (334/396) in the
+published NanoMelt data set. What this work establishes is therefore a
 relative result---that the design of a stability calculation changes how much it
 contributes, in a measurable and consistent direction, while the number of
 computed labels does not---and not a competitive absolute accuracy. The
@@ -357,7 +386,7 @@ model as a Tm predictor.
 A natural direction is to choose the calculations adaptively, in an
 active-learning or reinforcement-learning loop, instead of fixing the variants and
 the quantity in advance \citep{Angermueller2020RLSequence}. One could extend the
-single mutation scans to more structures and choose each new round of simulations
+single-mutation scans to more structures and choose each new round of simulations
 where it is most likely to help the Tm model. Such a loop would need to
 outperform random and simpler active-learning baselines, and, because
 ESM2-proposed variants did not outperform random ones here, should not rely on a
