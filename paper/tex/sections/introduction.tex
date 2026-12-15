@@ -7,7 +7,7 @@ binding proteins
 \citep{Muyldermans2013Nanobodies,Alexander2024Discovery}. Unlike conventional
 antibodies, a VHH domain folds independently without a light-chain partner,
 relying on a conserved immunoglobulin framework, an extended CDR3 loop, and a
-canonical disulfide bond---and often exhibits reversible refolding after thermal
+canonical disulfide bond, and it often exhibits reversible refolding after thermal
 denaturation \citep{Muyldermans2013Nanobodies,Kunz2018-qt}. Thermal stability
 governs how reliably nanobodies can be expressed, purified, and stored
 \citep{Kunz2018-qt,Mezzasalma2007-ci,Kumar2000-te}, yet both direct measurements
@@ -18,15 +18,15 @@ stability. Because a VHH domain differs from typical globular proteins in size,
 architecture, and stabilizing interactions, models trained on other protein
 families or general-purpose stability data cannot be assumed to rank nanobodies
 reliably; training and validation on measured nanobody Tm values are therefore
-indispensable. Only a limited number of such values are available.
+necessary, yet only a limited number of such values are available.
 
 Large experimental stability data sets do exist for other protein classes, but
 they differ substantially in protein architecture and experimental context.
 Tsuboyama et al., for example, reported on the order of $10^5$ high-quality
 folding-stability measurements for single and double mutants of several hundred
 natural and designed protein domains \citep{Tsuboyama2023MegaScale}. However,
-those domains are mostly 40--72 residues long---much shorter than a VHH
-domain---and report unfolding free energies ($\Delta G$) rather than thermal
+those domains are mostly 40--72 residues long (much shorter than a VHH domain)
+and report unfolding free energies ($\Delta G$) rather than thermal
 melting temperatures (Tm). Proteome-wide thermal-stability surveys cover far more
 sequences, but they measure melting behavior in cell lysates or intact cells
 rather than for purified proteins \citep{Jarzab2020Meltome}. Nanobody-specific
@@ -37,15 +37,15 @@ Transfer learning is the standard response to such data scarcity. Protein
 language models (PLMs) such as ESM2 learn sequence representations from large
 unlabeled protein databases
 \citep{Rives2021Biological,Lin2023Evolutionary,Hayes2025-pd}, and transferring
-those representations---by training a prediction head on frozen embeddings or by
-fine-tuning the encoder---improves prediction across many protein properties
+those representations (by training a prediction head on frozen embeddings or by
+fine-tuning the encoder) improves prediction across many protein properties
 \citep{Schmirler2024FineTuning}. Stability prediction has followed this route,
 with PLM embeddings and fine-tuned encoders applied to folding free energies and
 to Tm \citep{Blaabjerg2023Rapid,Li2023DeepTM,Savojardo2024-tv,Chu2024EsmTherm},
 including nanobody-specific predictors that achieve useful accuracy when
 hundreds of measured sequences are available
-\citep{Alvarez2024TEMPRO,Ramon2025-oy,Mao2026-yf}. Two limits of this route
-matter here. First, transfer across domains is not automatic: a model fine-tuned
+\citep{Alvarez2024TEMPRO,Ramon2025-oy,Mao2026-yf}. Two limitations matter here.
+First, transfer across domains is not automatic: a model fine-tuned
 on the short mega-scale domains was less accurate on longer proteins
 \citep{Chu2024EsmTherm}. Second, with only a few dozen labeled nanobodies, the
 supervised signal is too weak to adapt a large encoder on its own, which
@@ -55,7 +55,7 @@ representation, although an auxiliary task carrying little task-relevant signal
 can instead compete with the target and degrade it
 \citep{Kendall2018Uncertainty,Zhang2023NegativeTransfer}.
 
-Computed properties offer an attractive source of such an auxiliary signal.
+Molecular simulations can supply such an auxiliary signal.
 Combining a large in silico data set with a smaller experimental one is often
 called simulation-to-real (Sim2Real) learning, and it has improved
 materials-property prediction in several settings
@@ -85,24 +85,22 @@ high-temperature trajectory has been used to assess the thermal stability of
 single-domain antibodies \citep{Bekker2019Thermal}. Each of these quantities is
 related to thermal stability, and none of them is Tm.
 
-Determining which physical quantity a simulation should compute to aid Tm
-prediction, and for which sequences it should be evaluated, is therefore a
-critical design problem. Both choices must be fixed before any simulation runs
-and are costly to revise afterward. For sequence selection, one can assemble a
-heterogeneous set from diverse nanobody structures, which spans broad sequence
+Deciding which physical quantity to compute and which sequences to simulate is
+therefore a central design problem. Both choices must be fixed before any
+simulation runs and are costly to revise afterward. For sequence selection, a
+heterogeneous set drawn from diverse nanobody structures spans broad sequence
 variation but introduces confounding differences such as varying sequence
-lengths. Alternatively, one can perform a single-mutation scan on a fixed
-scaffold, holding the structural background constant to isolate individual
-mutational effects. For the physical quantity, one can compute $\Delta\Delta G$
-from alchemical free-energy simulation, $\Delta\Delta G$ from an empirical energy
-function, or a structural observable from MD, each of which may carry different
-information relevant to Tm.
+lengths, whereas a single-mutation scan on a fixed scaffold holds the structural
+background constant to isolate individual mutational effects. For the physical
+quantity, candidates include $\Delta\Delta G$ from alchemical free-energy
+simulation, $\Delta\Delta G$ from an empirical energy function, and structural
+observables from MD, each carrying different information relevant to Tm.
 
 We separated the two choices into two controlled comparisons, each varying one
 factor while holding the other fixed. The first isolates the effect of sequence
 selection by comparing two MD label sets built with the same 400~K protocol and
-native-contact definition---one a single-mutation scan of two fixed structures
-and the other a sequence-diverse set of many nanobody structures---so that only
+native-contact definition (one a single-mutation scan of two fixed structures,
+the other a sequence-diverse set of many nanobody structures) so that only
 the sequences covered differ. The second isolates the effect of the physical
 quantity by comparing FEP $\Delta\Delta G$, FoldX $\Delta\Delta G$, Rosetta
 $\Delta\Delta G$, and MD native-contact $Q$, all computed on an identical set of
@@ -150,16 +148,16 @@ eight label subsets, each a three-seed ensemble.}
 \end{figure*}
 
 Among the physical quantities, FEP $\Delta\Delta G$ gave the lowest test error
-and was the only computed label to lower error significantly with both encoders;
+and was the only computed label to lower error significantly with both encoders.
 FoldX $\Delta\Delta G$ helped with the frozen encoder and outperformed Rosetta,
-whereas the MD native-contact $Q$ and Rosetta labels gave little or no improvement,
-showing that the choice of method matters even between two estimators of the same
-quantity. Between the two sequence-selection strategies, the sequence-diverse
-heterogeneous set lowered error only when the encoder was fine-tuned, whereas the
-single-mutation scan did not help with either encoder, indicating that sequence
-diversity pays off only when the representation can adapt to it. Label count
-alone did not determine transfer, as data sets of similar size yielded markedly
-different gains. Taken together, these results indicate that limited computing
-time is best spent calculating a quantity closely aligned with the target
-property---using a transferable calculation---across a sequence set
-diverse enough to reshape the encoder, rather than simply generating more labels.
+whereas the MD native-contact $Q$ and Rosetta labels gave little or no
+improvement; thus, even between two estimators of the same quantity, the choice
+of method mattered. Between the two sequence-selection strategies, the
+sequence-diverse heterogeneous set lowered error only when the encoder was
+fine-tuned, while the single-mutation scan did not help with either encoder,
+showing that sequence diversity pays off only when the representation can adapt
+to it. Label count alone did not determine transfer, as data sets of similar
+size yielded markedly different gains. Limited computing time is therefore best
+spent on a transferable quantity aligned with the target property, evaluated
+across a sequence set diverse enough to reshape the encoder, rather than on
+simply generating more labels.
