@@ -213,7 +213,9 @@ visible.
 ($\Delta$MAE) with a fine-tuned encoder; negative values mean lower Tm error with
 FEP. The 8M point is the 24-model ensemble used in the main physical-observable
 comparison, and the 35M and 650M points are ten-seed checks without size-specific
-tuning.
+tuning (fine-tuned Tm-only test MAE was 6.72~$^{\circ}$C at 8M, 6.70~$^{\circ}$C
+at 35M, and 6.81~$^{\circ}$C at 650M; FEP MAE was 6.35, 6.50, and
+6.68~$^{\circ}$C, respectively).
 Whiskers are 95\% paired bootstrap intervals over the 396 Tm test sequences.}
 \label{fig:supp_transfer_controls}
 \end{figure}
@@ -356,6 +358,6 @@ Fine-tuned & Rosetta (ESM2) & 24 & $3\times 10^{-4}$ & $1\times 10^{-5}$ & 0.15 
 \end{tabular}
 \par\medskip
 \footnotesize\raggedright
-$^{\mathrm{a}}$FoldX was added after the initial search and inherited the settings selected for Rosetta.\\
+$^{\mathrm{a}}$Sole exception to the uniform per-condition search budget: FoldX was added after the initial search and inherited the settings selected for Rosetta (0 candidate runs of its own).\\
 $^{\mathrm{b}}$Retained the regularization setting from an earlier source-screen sweep rather than the regularization-grid minimum.
 \end{table}

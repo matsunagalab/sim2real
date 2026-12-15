@@ -330,11 +330,13 @@ fixed test proteins after predictions are averaged across models, likewise omit
 some of the uncertainty from selecting auxiliary samples, seeds, and settings;
 the re-splitting check covers the division of the experimental data but not a
 repeated hyperparameter search. Using the 8M-parameter ESM2 encoder also does
-not establish overall computational efficiency: it was chosen to limit
-overfitting on 57 training sequences (with 35M and 650M checks confirming that
-the gain persists across encoder sizes), whereas total cost is dominated by
-generating the auxiliary labels---most notably the FEP calculations---and
-training 24-model ensembles per condition. A
+not establish overall computational efficiency: we chose 8M as the lightest
+backbone because nanobody Tm prediction is largely insensitive to ESM2 size
+(Supplementary Fig.~S1; fine-tuned Tm-only test MAE was $6.72^\circ$C at 8M,
+$6.70^\circ$C at 35M, and $6.81^\circ$C at 650M without size-specific tuning,
+consistent with our earlier report \citep{Murakami2025Mechanistic}), whereas
+total cost is dominated by generating the auxiliary labels---most notably the
+FEP calculations---and training 24-model ensembles per condition. A
 stricter test would need larger and more diverse Tm data, identical-variant
 calculations on more structures, a single shared model across conditions, and
 confirmation against newly measured Tm values rather than existing ones.
