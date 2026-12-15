@@ -24,23 +24,28 @@ was used as an estimate of Tm.
 \subsection*{Shuffled-label control}
 \label{supp:methods_shuffle}
 
-To separate the information the labels carry from the effect of having a second
-task at all, we permuted the correspondence between sequences and FEP labels
-within each structure, under three seeds. Each structure's label multiset is
-preserved exactly, which we assert when the tables are built, so the auxiliary
-task keeps its size, its label distribution, and its loss scale, and loses only
-the pairing. Because the hyperparameters of the main-text FEP and Tm-only
-conditions differ, we also trained a Tm-only model, with no auxiliary task,
-under the FEP condition's hyperparameters in each encoder setting. That control
-lets the difference between FEP and Tm-only be read as three steps that sum to
-it by construction: the change of settings, the presence of an auxiliary task,
-and the content of its labels. Changing settings alone did not differ from the
-main-text Tm-only baseline in either regime ($\Delta$MAE $+0.008^\circ$C [95\%
-CI, $-0.015$ to $+0.031^\circ$C] frozen; $-0.018^\circ$C [$-0.103$ to
-$+0.065^\circ$C] fine-tuned), confirming that the FEP improvement did not arise
-from the hyperparameter difference. It is a control only, and the $\Delta$MAE
-values reported anywhere in this work remain relative to the main-text Tm-only
-baselines.
+We randomly permuted FEP labels within each structure under three seeds.
+We verified that each permutation preserved the full set of label values
+for that structure. We trained the shuffled controls with the same
+hyperparameters, label counts, and ensemble size as the FEP models.
+To assess sensitivity to the choice of hyperparameters, we also trained
+Tm-only models with the FEP settings. Relative to the original Tm-only
+baselines, MAE changed by $+0.008^\circ$C (95\% CI $-0.015$ to $+0.031^\circ$C)
+with a frozen encoder and $-0.018^\circ$C (95\% CI $-0.103$ to $+0.065^\circ$C)
+with fine-tuning. Both changes were small compared with the FEP gains.
+
+\subsection*{Sampling uncertainty of the MD contact fractions}
+
+We recomputed the native-contact fraction $Q$ for each of the 1{,}573 MD
+labels using the original hydrophilic-contact definition, parent equilibration
+reference, and 300 frames sampled every 100~ps over 10--40~ns. All trajectory
+means agreed with the training-pool $Q$ values to within $1.2\times10^{-9}$.
+We divided each trajectory into ten consecutive non-overlapping blocks of 3~ns
+and divided the sample standard deviation of the block means by the square
+root of the number of blocks. We varied block length from 0.1 to 10~ns to
+assess sensitivity to temporal correlations. At 10~ns, only three blocks
+remained. All estimates refer to one trajectory per label.
+We evaluated the effect of label perturbations on Tm prediction for FEP only.
 
 \subsection*{Noise added to the computed labels}
 \label{supp:methods_noise}
@@ -197,13 +202,10 @@ hyperparameters fixed at the main-text FEP and Tm-only values.
 
 All intervals in this document are nominal 95\% bootstrap intervals from
 10{,}000 resamples at the 2.5th and 97.5th percentiles, and are not corrected
-for the number of conditions compared. Differences between two conditions are
-paired: the same resampled sequence indices are applied to both error vectors,
-so the between-sequence variance, which is common to every condition, cancels.
-A paired interval is therefore much narrower than the interval on either
-condition's absolute MAE, which for this test set is about
-1.0~$^{\circ}$C wide; the two answer different questions, and only the paired
-one addresses whether one condition improves on another. Where a condition was
+for the number of conditions compared. We resampled the same
+test sequences for both conditions to account for the correlation between
+their absolute errors. The intervals for the paired differences are
+conditional on the measured Tm values. Where a condition was
 repeated under several noise, shuffle, or split seeds, the seeds are pooled by
 averaging each test sequence's absolute error over the seeds before pairing,
 and the individual seed values are also reported so that the spread remains
@@ -234,22 +236,17 @@ Whiskers are 95\% paired bootstrap intervals over the 396 Tm test sequences.}
 \begin{figure}[tp]
 \centering
 \includegraphics[width=\textwidth]{supp_figS2_shuffled_labels}
-\caption{Shuffling the labels removed most of the frozen-encoder gain and about
-40\% of the fine-tuned gain.
-$\Delta$MAE relative to the Tm-only baseline of the same encoder setting for
-the FEP condition and for the same labels with the sequence-to-label
-correspondence permuted within each structure, with (a) a frozen and (b) a
-fine-tuned encoder; negative values mean lower Tm error. The shuffled condition
-keeps the number of labels, their distribution within each structure, the
-auxiliary loss, and every hyperparameter, and differs only in the pairing. With
-a frozen encoder the shuffled condition is indistinguishable from Tm-only,
-whereas with a fine-tuned encoder it retains about 60\% of the benefit
-(regularization) while real FEP labels provide a further $-0.146^\circ$C
-sequence-specific gain, so the contribution attributable to having an auxiliary
-task at all depends on the encoder setting and the two are reported separately.
-Numerals give the point estimate. $n = 320$ labels per structure, 24-model
-ensembles, three shuffle seeds pooled; whiskers are 95\% paired bootstrap
-intervals over the 396 test sequences.}
+\caption{Correctly paired FEP labels reduced Tm MAE relative to shuffled
+labels with a fine-tuned encoder. Symbols show $\Delta$MAE relative to Tm-only
+for (a) frozen and (b) fine-tuned encoders. Negative values indicate lower
+error. We permuted labels within each structure and kept the training
+settings fixed ($n=320$ labels per structure, 24-model ensembles, three
+shuffle seeds pooled). Whiskers show 95\% paired bootstrap intervals
+for each comparison with Tm-only over the 396 test sequences.
+In a direct comparison of FEP with shuffled labels, the difference with
+fine-tuning was $-0.146^\circ$C (95\% CI $-0.265$ to $-0.026^\circ$C),
+about 40\% of the total improvement over Tm-only. With a frozen encoder,
+the interval included zero ($-0.201^\circ$C, 95\% CI $-0.421$ to $+0.018^\circ$C).}
 \label{fig:supp_shuffle}
 \end{figure}
 
@@ -273,8 +270,9 @@ encoder the labels still helped at $\sigma = 10$~kcal~mol$^{-1}$, where the
 perturbed scaled labels retain a Pearson correlation of about 0.35 with the
 unperturbed labels (whereas shuffling in Supplementary Fig.~\ref{fig:supp_shuffle}
 removes the correspondence entirely), while with a fine-tuned encoder MAE varied
-non-monotonically at lower $\sigma$ and converged to the shuffled-label
-regularization floor ($6.50^\circ$C) at $\sigma = 10$~kcal~mol$^{-1}$. Frozen and
+non-monotonically at lower $\sigma$ and reached approximately the same MAE
+as the shuffled control ($6.50^\circ$C) at $\sigma = 10$~kcal~mol$^{-1}$.
+Frozen and
 fine-tuned encoders, $n = 320$ labels per structure, 24-model ensembles,
 hyperparameters fixed at the main-text FEP values; whiskers are 95\% paired
 bootstrap intervals against the Tm-only baseline, drawn about each condition's
@@ -374,4 +372,29 @@ Fine-tuned & FoldX $\Delta\Delta G^{\mathrm{a}}$ & 0 & $3\times 10^{-4}$ & $1\ti
 \footnotesize\raggedright
 $^{\mathrm{a}}$Sole exception to the uniform per-condition search budget: FoldX was added after the initial search and inherited the settings selected for Rosetta (0 candidate runs of its own).\\
 $^{\mathrm{b}}$Retained the regularization setting from an earlier source-screen sweep rather than the regularization-grid minimum.
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{Counts of query sequences with at least 95\% full-length identity
+to any reference sequence. Each query counts once per row. We used the
+full auxiliary pools. Individual models used subsets.}
+\label{tab:supp_identity}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Reference set & \multicolumn{3}{c}{Query set} \\
+\cmidrule(l){2-4}
+ & Training (57) & Validation (114) & Test (396) \\
+\midrule
+Training (57) & --- & 38 & 110 \\
+Validation (114) & 26 & --- & 137 \\
+Single mutants (810) & 1 & 0 & 1 \\
+Heterogeneous MD (763) & 16 & 32 & 85 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\footnotesize\raggedright
+Eighty test sequences met the threshold for both experimental sets,
+giving $110+137-80=167$ for either set. No test sequence matched exactly.
 \end{table}

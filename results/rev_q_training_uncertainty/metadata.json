@@ -1,0 +1,28 @@
+{
+  "zenodo": "10.5281/zenodo.21637705",
+  "manifest_sha256": "5d40e471214284ebaef9bf89e0ba47176fd5dace09c3b448d324149c85c08285",
+  "n_labels": 1573,
+  "n_files_checked": 3146,
+  "max_abs_diff": 1.1920929798847624e-09,
+  "max_abs_diff_fig3": 6.767893023784666e-09,
+  "numpy": "1.26.4",
+  "MDAnalysis": "2.9.0",
+  "python": "3.12.11",
+  "block_lengths_frames": [
+    1,
+    2,
+    3,
+    5,
+    10,
+    15,
+    20,
+    30,
+    50,
+    60,
+    75,
+    100
+  ],
+  "primary_block_frames": 30,
+  "dt_ps": 100,
+  "window_ns": "[10,40)"
+}

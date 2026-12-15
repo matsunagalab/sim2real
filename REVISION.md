@@ -10,6 +10,11 @@ in particular the experimental split and the reporting rules. This file covers
 only what the revision round added. Comments in the `rev_*` scripts refer to a
 "revision plan"; the decisions they cite are the ones summarized below.
 
+The [round 1 source archive](round1/latex_source.zip) contains the files
+needed to build the [manuscript](paper/tex/main.pdf) and [supplementary
+materials](paper/tex/supplementary_main.pdf). Its `source/` directory matches
+the corresponding files in `paper/tex/`.
+
 ## What backs which part of the manuscript
 
 | Manuscript | Built from | Script |
@@ -24,7 +29,8 @@ only what the revision round added. Comments in the `rev_*` scripts refer to a
 | Results, "Label content against regularization" | `results/rev_e2e3_noise_shuffle/` | `plot/rev_e2e3_noise_shuffle.py` |
 | Results, "Locality of the improvement" | `results/rev_e8_identity_vs_improvement/` | `plot/rev_e8_identity_vs_improvement.py` |
 | Results, "Label accuracy" (noise) | `results/rev_e2e3_noise_shuffle/` | `plot/rev_e2e3_noise_shuffle.py` |
-| Results, "Label accuracy" (convergence error) | `results/rev_e10_label_uncertainty/`, `results/rev_e10_q_uncertainty/` | `scripts/rev_e10_ddg_uncertainty.py`, `scripts/rev_e10_q_blockerror.py` |
+| Results, FEP forward and reverse estimates | `results/rev_e10_label_uncertainty/` | `scripts/rev_e10_ddg_uncertainty.py` |
+| Results, sampling uncertainty in the 1,573 MD labels | [Per-label estimates](results/rev_q_training_uncertainty/q_errors.csv) | [Analysis script](scripts/rev_q_training_uncertainty.py) |
 | Results, "Division of the experimental data" | `results/rev_e4_split_robustness/` | `plot/rev_e4_split_robustness.py` |
 | Supplementary Methods, deduplication check | `results/rev_e5_dedup_sensitivity/` | `plot/rev_e5_dedup_sensitivity.py` |
 | Limitations, effect size | ratios of the numbers in `results/fig3_FEP_*/` and `results/n24_tm_*_shared/` | — |
@@ -88,10 +94,11 @@ These follow from the data and should survive any further editing.
 - **The locality check speaks only for the identity band the test set covers.**
   90% of the test sequences lie between 58% and 72% identity to the nearer
   structure, and one exceeds 80%.
-- **The label error estimates measure convergence, not agreement with
-  experiment.** The FEP figure is the folded-state hysteresis, a lower bound on
-  the error of ΔΔG; the Q figure is a block-averaged standard error from a
-  single trajectory per variant.
+- **Uncertainty in the computed labels.** The forward and reverse FEP
+  estimates cover only the folded state and cannot bound the error in ΔΔG.
+  Block standard errors for Q describe sampling variability within each
+  trajectory. The estimates use the same hydrophilic contacts and 10–40 ns
+  window as the training labels.
 - **The general-protein auxiliary task is reported with absolute ΔG.** The
   parent-relative ΔΔG version lives in `results/rev_e5_general_protein/` and in
   `results/rev_e5_p3_megascale_aux_*`, but uniform sampling draws too few
@@ -100,16 +107,17 @@ These follow from the data and should survive any further editing.
 
 ## Data that is not in this repository
 
-The raw FEP and MD output the label-error estimates were computed from is not
-distributed here. The scripts take its location from the environment and fail
-cleanly when it is unset:
+The [Q analysis guide](results/rev_q_training_uncertainty/README.md) lists
+the trajectory archives to extract from [Zenodo](https://doi.org/10.5281/zenodo.21637705).
+The older `scripts/rev_e10_q_blockerror.py` and `results/rev_e10_q_uncertainty/`
+use a different contact set and time window. Use the training-label analysis
+linked above to reproduce the reported Q uncertainties.
 
-| Variable | Used by |
-|---|---|
-| `FEP_MD_STUDY_DIR` | `scripts/rev_e10_q_blockerror.py` |
-| `FEP_RAW_ALA_GLN_ASP`, `FEP_RAW_ILE`, `FEP_RAW_4IDL_ALA` | `scripts/rev_e10_ddg_uncertainty.py` |
+The raw FEP files are available from the corresponding author on request.
+Set `FEP_RAW_ALA_GLN_ASP`, `FEP_RAW_ILE` and `FEP_RAW_4IDL_ALA` to their
+locations for `scripts/rev_e10_ddg_uncertainty.py`.
 
-The tracked tables record run directory names only. The external Tm and ΔG
+The external Tm and ΔG
 datasets are likewise untracked; `data/external/MANIFEST.tsv` holds their
 provenance and checksums, and `scripts/fetch_external_data.py --verify` checks
 a local copy against them.

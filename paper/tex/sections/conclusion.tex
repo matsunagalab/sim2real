@@ -6,21 +6,20 @@ We tested whether computed protein-stability labels can improve nanobody Tm
 prediction when only a few dozen measured Tm values are
 available, and we asked which design choice matters more: the sequence variants
 that are simulated or the physical quantity. Computed labels did not help
-uniformly. Between two MD data sets that shared one MD protocol and $Q$ definition
-and differed only in their sequences, the sequence-diverse heterogeneous set
-lowered Tm error once the encoder was fine-tuned, whereas the single-mutation scan
-did not help with either encoder. FEP gave the lowest test MAE with both frozen and
+uniformly. At the same label budget, the heterogeneous MD set
+yielded lower Tm error than the single-mutation scan after fine-tuning.
+The two data sets differed in both sequence diversity and similarity to the test set.
+FEP gave the lowest test MAE with both frozen and
 fine-tuned ESM2 and was the only computed label whose 95\% interval excluded zero in both;
 even among empirical $\Delta\Delta G$ methods the choice of tool mattered, as
 FoldX lowered frozen-encoder error while Rosetta did not. None of these labels is
 Tm: $\Delta\Delta G$ is a change in stability defined against a wild type, yet
 supplying it as an auxiliary task lowered the error of an absolute Tm prediction,
 so a relative thermodynamic quantity can be transferred to an absolute one.
-Unlike earlier approaches that map a computed mutation energy directly onto
-$\Delta$Tm for the same variant, the computed quantity here is never an input
-and its auxiliary head is discarded at prediction time; absolute Tm is predicted
-from sequence alone for unrelated nanobodies with no simulation required at
-inference.
+Earlier approaches mapped a computed mutation energy directly onto
+$\Delta$Tm for the same variant. Here, the computed quantity serves as an
+auxiliary training target, and absolute Tm is predicted from sequence alone
+without requiring simulations at inference.
 
 Across all comparisons, the number of computed labels showed no simple relation to
 Tm error. In practice, a stability calculation aimed at Tm prediction is only as

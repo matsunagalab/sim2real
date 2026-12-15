@@ -99,16 +99,16 @@ observables from MD, each carrying different information relevant to Tm.
 We separated the two choices into two controlled comparisons, each varying one
 factor while holding the other fixed. The first isolates the effect of sequence
 selection by comparing two MD label sets built with the same 400~K protocol and
-native-contact definition (one a single-mutation scan of two fixed structures,
+native-contact definition (one a single-mutation scan of two starting structures,
 the other a sequence-diverse set of many nanobody structures) so that only
 the sequences covered differ. The second isolates the effect of the physical
 quantity by comparing FEP $\Delta\Delta G$, FoldX $\Delta\Delta G$, Rosetta
 $\Delta\Delta G$, and MD native-contact $Q$, all computed on an identical set of
 single-point mutations of the same two structures, the anti-lysozyme VHH 1MEL
 \citep{Desmyter1996CamelVHH} and the anti-cholera-toxin VHH 4IDL
-\citep{Legler2013AntiCholeraVHH} (Fig.~\ref{fig:learning_framework}b). FEP and MD
-were run with a comparable amount of simulation per variant, ensuring that these
-two quantities were evaluated at a similar computational cost. We additionally
+\citep{Legler2013AntiCholeraVHH} (Fig.~\ref{fig:learning_framework}b). For each
+variant, we used 40~ns of simulation for FEP (20~ns in each direction) and
+40~ns of production MD. We additionally
 scored random and ESM2-proposed variants of the same structures with Rosetta to
 examine whether variant-selection strategy influences transfer performance. For
 each auxiliary data set, we trained the same multi-task model, which predicts Tm
@@ -124,15 +124,16 @@ reduction in test Tm error after adding computed data.
 \centering
 \includegraphics[width=\textwidth]{figure_1_concept_protocol_v3}
 \caption{Study overview.
-(a) Multi-task model. A nanobody sequence and a task identifier (experimental or
-computed) are encoded by ESM2, which is kept frozen or fine-tuned. The shared
-sequence embedding passes through a single shared trunk of linear layers, from
-which two separate output layers, or heads, produce the predictions: the Tm head
-predicts the melting temperature and the computed-label head predicts the scaled
-computed property used as the auxiliary target. The task identifier selects which
-head is read for a given example. Only the Tm head is used at prediction time;
-the computed-label head exists to let the computed labels shape the shared
-representation during training.
+(a) Multi-task model. ESM2 encodes the nanobody sequence with frozen or
+fine-tuned weights. A shared regressor feeds the output layers, called heads.
+The Tm head predicts melting temperature. The computed-label head predicts a
+scaled auxiliary property, such as FEP $\Delta\Delta G$ or the MD
+native-contact fraction $Q$. The task identifier selects which prediction the
+model returns for each example. During training, only the selected prediction
+contributes to that example's loss. At test time, the model returns the Tm
+prediction for every sequence. For clarity, the diagram shows one auxiliary
+head. The multi-task models in Fig.~3 use separate auxiliary heads for 1MEL
+and 4IDL.
 (b) The two nanobody structures used for the FEP and single-mutation scan labels,
 the anti-lysozyme VHH 1MEL and the anti-cholera-toxin VHH 4IDL, with CDR3 shown
 in orange. The two differ in CDR3 conformation: in 1MEL the loop folds back over
@@ -152,11 +153,8 @@ and was the only computed label to lower error significantly with both encoders.
 FoldX $\Delta\Delta G$ helped with the frozen encoder and outperformed Rosetta,
 whereas the MD native-contact $Q$ and Rosetta labels gave little or no
 improvement; thus, even between two estimators of the same quantity, the choice
-of method mattered. Between the two sequence-selection strategies, the
-sequence-diverse heterogeneous set lowered error only when the encoder was
-fine-tuned, while the single-mutation scan did not help with either encoder,
-showing that sequence diversity pays off only when the representation can adapt
-to it. Label count alone did not determine transfer, as data sets of similar
+of method mattered. With fine-tuning, the heterogeneous MD set yielded lower
+Tm error than the single-mutation scan at the same label budget. Label count alone did not determine transfer, as data sets of similar
 size yielded markedly different gains. Limited computing time is therefore best
 spent on a transferable quantity aligned with the target property, evaluated
 across a sequence set diverse enough to reshape the encoder, rather than on
